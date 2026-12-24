@@ -1,0 +1,5 @@
+ios/*.xcodeproj/
+ios/Moolk/Info.plist
+node_modules/
+.DS_Store
+__pycache__/

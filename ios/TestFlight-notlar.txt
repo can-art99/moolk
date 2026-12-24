@@ -1,0 +1,14 @@
+Möölk'ün ilk TestFlight sürümü.
+
+• Dikey oynanır: inekleri sağ, sütü kazanda kaynat, şişele, yoğurt ve peynir mayala, sonra dükkânda sat.
+• Yoğurt aynı gün tutar, peynir ertesi güne hazır olur.
+• Para biriktikçe akşamları yeni inek, yeni ürün ve süt arabası alınır.
+• Giriş ekranındaki "Deneme: 8. gün" düğmesi her şeyi açık gösterir, kendi oyununa dokunmaz.
+• Sesler, müşteriler ve eşyalar geçici. Oyuna özel sesler ve köy görünümü sonraki sürümlerde gelecek.
+
+Lütfen dene
+• Oyun akıcı mı, takılma oluyor mu?
+• Üstteki yazılar ve alttaki düğmeler rahat görünüp basılıyor mu?
+• Sesler çalıyor mu, sessize alınca susuyor mu?
+• Oyunu kapatıp açınca kaldığın yerden sürüyor mu?
+• Süt sağmak, karıştırmak ve peynir kesmek parmakla rahat mı?

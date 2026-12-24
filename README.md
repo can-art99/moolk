@@ -1,2 +1,43 @@
-# moolk
-Milk and dairy products simulator
+# Möölk
+
+Milk and dairy products simulator.
+
+Dikey, telefonda oynanan bir süt ürünleri dükkânı. İnekleri sağ, sütü kaynat, şişele, yoğurt ve peynir mayala, sabah siparişlerini dağıt, müşterilere sat.
+
+Derleme adımı yok, `index.html` doğrudan bir web sunucusundan açılır.
+
+## Bir gün
+
+Ahır → kazan → tezgâh (yoğurt aynı gün, peynir ertesi gün) → sabah dağıtımı (süt arabası alınca) → dükkân → gün sonu (yeni inek, ürün, araba).
+
+## Dosyalar
+
+| Dosya | İçerik |
+|---|---|
+| `js/ayarlar.js` | Bütün denge: süreler, fiyatlar, açılma günleri, ses dosyası listesi |
+| `js/durum.js` | Oyun kuralları ve kayıt |
+| `js/sahneler.js` | Ekranların yerleşimi ve çizimi |
+| `js/suthane.js` | Yüzeyler, eşyalar, ürünler (renkler `R_` içinde) |
+| `js/parca.js` | İnekler, gökyüzü ve ortak küçük parçalar |
+| `js/kisi.js` | Müşteriler |
+| `js/soz.js` | Müşteri sözleri |
+| `js/giris.js` | Dokunma ve sürükleme |
+| `js/ses.js` | Ses motoru |
+| `js/motor.js`, `js/renk.js` | Fırça, kontur, doku ve renk canlandırma |
+| `js/baslat.js` | Boyutlandırma ve oyun döngüsü |
+
+Kayıt telefonda durur (`moolk-kayit`). Giriş ekranındaki "Deneme: 8. gün" düğmesi bu kayda hiç yazmaz.
+
+`ses/` içindeki mp3'lerin çoğu Taş Fırın'dan, geçici. Oyuna özel seslerle değişecek. Yazı tipi (Baloo 2) `font/` içinde, açık lisanslı.
+
+## iPhone uygulaması
+
+`ios/` içindeki proje aynı web dosyalarını uygulamanın içine koyar, yalnız dikey çalışır. Xcode projesi `cd ios && xcodegen generate` ile oluşur.
+
+- **Denetim:** `main`'e her gönderimde `.github/workflows/ios.yml` uygulamayı derler, simülatörde bütün ekranları açıp görüntüsünü alır.
+- **TestFlight:** Apple anahtarları Rushpaca reposunda durduğu için yükleme oradaki "Möölk TestFlight" akışından, elle başlar. Bu repodaki `.github/scripts/` betiklerini kullanır ve yalnız dahili test grubuna ekler, mağaza incelemesine göndermez.
+- **Sürüm notları:** `ios/TestFlight-notlar.txt`
+
+## Deneme araçları
+
+`deneme-araci/` oyunu node içinde sahte sayfa ve `@napi-rs/canvas` ile çalıştırır: `t4.js` ekran resimleri, `t5.js` sekiz gün oynayan oyuncular, `t6.js` uç durumlar ve rastgele dokunma. Resimler `FOTO` ortam değişkenindeki klasöre yazılır.
