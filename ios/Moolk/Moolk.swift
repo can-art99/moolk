@@ -60,7 +60,7 @@ struct OyunGorunumu: UIViewRepresentable {
         let web = WKWebView(frame: .zero, configuration: ayar)
         web.navigationDelegate = context.coordinator
         web.isOpaque = false
-        web.backgroundColor = UIColor(red: 0.310, green: 0.561, blue: 0.941, alpha: 1)
+        web.backgroundColor = UIColor(red: 0.208, green: 0.373, blue: 0.525, alpha: 1)
         web.scrollView.contentInsetAdjustmentBehavior = .never
         web.scrollView.isScrollEnabled = false
         web.scrollView.bounces = false
