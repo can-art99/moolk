@@ -2,7 +2,7 @@
 
 Milk and dairy products simulator.
 
-Dikey, telefonda oynanan bir süt ürünleri dükkânı. İnekleri sağ, sütü kaynat, şişele, yoğurt ve peynir mayala, sabah siparişlerini dağıt, müşterilere sat.
+Dikey, telefonda oynanan bir süt ürünleri dükkânı. İnekleri sağ, sütü kaynat, şişele, yoğurt, peynir ve kaşar yap, kaymak topla, tereyağı döv, sabah siparişlerini dağıt, müşterilere sat.
 
 Derleme adımı yok, `index.html` doğrudan bir web sunucusundan açılır.
 
@@ -26,7 +26,12 @@ Ahır → kazan → tezgâh (yoğurt aynı gün, peynir ertesi gün) → sabah d
 | `js/motor.js` | Fırça, kontur ve doku |
 | `js/baslat.js` | Boyutlandırma ve oyun döngüsü |
 
-Kayıt telefonda durur (`moolk-kayit`). Giriş ekranındaki "Deneme: 8. gün" düğmesi bu kayda hiç yazmaz.
+## Ürünler ve olaylar
+
+- **Kaymak:** kaynayan sütün üstünden kepçeyle toplanır (dört şişeden bir tabak). **Tereyağı:** iki tabak kaymak yayıkta dövülür, oyma kalıba basılır. **Kaşar:** sıcak leğende yoğrulur, iki gün bekler.
+- **Olaylar** (4. günden sonra, akşamdan haber verilir): pazar, yağmur, düğün, bir de habersiz gelen kaçan inek. Kuralları `durum.js` içindeki "günlük olaylar" bölümünde, sayıları `AYAR.olay` içinde.
+
+Kayıt telefonda durur (`moolk-kayit`). Giriş ekranındaki "Deneme: 10. gün" düğmesi bu kayda hiç yazmaz.
 
 `ses/` içindeki bütün sesler ve müzik Möölk için yapıldı, kaynakları `ses/KAYNAK.txt` içinde. Yeniden üretmek için `ses-araci/`: önce `efekt.py`, sonra `muzik.py` ve `ezgi.py` (çalışma klasörü `/tmp/ses`, ezginin notaları `muzik.py` içinde). Yazı tipi (Baloo 2) `font/` içinde, açık lisanslı.
 
@@ -40,4 +45,4 @@ Kayıt telefonda durur (`moolk-kayit`). Giriş ekranındaki "Deneme: 8. gün" d�
 
 ## Deneme araçları
 
-`deneme-araci/` oyunu node içinde sahte sayfa ve `@napi-rs/canvas` ile çalıştırır: `t4.js` ekran resimleri, `t5.js` sekiz gün oynayan oyuncular, `t6.js` uç durumlar ve rastgele dokunma. Resimler `FOTO` ortam değişkenindeki klasöre yazılır.
+`deneme-araci/` oyunu node içinde sahte sayfa ve `@napi-rs/canvas` ile çalıştırır: `t4.js` ekran resimleri, `t5.js` on altı gün oynayan oyuncular, `t6.js` uç durumlar ve rastgele dokunma. Resimler `FOTO` ortam değişkenindeki klasöre yazılır.

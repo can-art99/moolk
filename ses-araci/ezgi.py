@@ -40,3 +40,12 @@ dongu('gunduz',D,par_,z,.6)
 c=hp(clip('4-202749-A',0,4.95),2600,4);c=lp(c,5200);C_=int(.8*SR);n=len(c)-C_;q=c[:n].copy();u=np.sin(np.linspace(0,np.pi/2,C_));q[:C_]=q[:C_]*u+c[n:]*np.cos(np.linspace(0,np.pi/2,C_));q=np.tile(q,3);DD=len(q)/SR
 q*=1+.25*np.sin(2*np.pi*2*np.arange(len(q))/len(q));q/=abs(q).max()
 dongu('gece',DD,[(2.2,cu[2],.09),(7.6,cu[0],.07),(8.0,cu[2],.05)],q*.35,.4)
+# ---------- yagmur ve dugun ----------
+c=lp(hp(clip('1-21189-A',0,4.95),120),5200)+.5*np.resize(lp(hp(clip('1-26222-A',0,4.95),120),4200),len(clip('1-21189-A',0,4.95)));C_=int(.45*SR);n=int(4.5*SR);q=c[:n].copy();u=np.sin(np.linspace(0,np.pi/2,C_));q[:C_]=q[:C_]*u+c[n:n+C_]*np.cos(np.linspace(0,np.pi/2,C_));q=np.tile(q,2);q/=abs(q).max()
+plop=lambda f:(lambda q:np.sin(2*np.pi*(f*q+f*1.8*q*q))*np.exp(-q/.035))(t(.16))
+R=np.random.default_rng(5);dm=[(R.uniform(0,8.8),plop(R.uniform(500,1100)),R.uniform(.05,.14)) for _ in range(26)]
+dongu('yagmur',9,dm,q*.7,.42)
+# davul zurna: sol karar, kisa halay cagrisi
+z=[(0,'D5',.2,100),(.2,'E5',.1,92),(.3,'F5',.1,92),(.4,'E5',.2,96),(.6,'D5',.2,96),(.8,'C5',.1,90),(.9,'D5',.1,90),(1.0,'E5',.2,96),(1.2,'D5',.1,90),(1.3,'C5',.1,90),(1.4,'B4',.2,94),(1.6,'A4',.2,94),(1.8,'G4',.75,104)]
+zu=lp(par(z,111,3.0),3600);dv=mix(.5,(0,tok(74,.45,.13),1),(0,tik(.03,150,700),.4));cb=mix(.12,(0,bp(nz(.09),1200,4200)*np.exp(-t(.09)/.012),1))
+yaz('dugun1',ode(mix(3,(0,zu,.42),*[(b*.2,dv,.8 if b%4==0 else .5) for b in(0,2,4,6,7,9)],*[(b*.2,cb,.3) for b in(1,3,5,8)]),.22),.55,.003,.6)

@@ -102,3 +102,6 @@ const onay=(x,y,r=15)=>{boya(elips(x,y,r,r),'#61794f',{g:0,w:2.2});cizgi(`M${x-r
 function kilitP(x,y,o=1){yer(x,y,o,()=>{cizgi('M-10,-2L-10,-12Q-10,-23 0,-23Q10,-23 10,-12L10,-2',8);cizgi('M-10,-2L-10,-12Q-10,-23 0,-23Q10,-23 10,-12L10,-2',4,'#bccad1');boya(kutu(-17,-5,34,27,6),'#d5b36b',{d:4,w:2.2});E(0,6,3.4,3.4,INK);R(-1.6,6,3.2,9,1.5,INK)})}
 // kesik çizgili boş yer
 const bosYer=(x,y,w,h,c='#faf8f1b0',r=10,k=2.6)=>{g.save();g.setLineDash([8,7]);kontur(kutu(x,y,w,h,r),k,c);g.restore()};
+const kaymakP=(x,y,s,o)=>sp('kaymak',x,y,s,[-60,-62,122,74],()=>kaymak(0,0,1),o);
+const kasarKP=(x,y,s,o)=>sp('kasarK',x,y,s,[-76,-84,154,92],kasarBekler,o);
+const legenP=(x,y,s,o)=>sp('legen',x,y,s,[-94,-70,190,80],()=>legen(0,0,1),o);

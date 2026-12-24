@@ -15,7 +15,7 @@ env:
   BUNDLE_ID: com.canart99.moolk
 jobs:
   derle:
-    runs-on: macos-26
+    runs-on: macos-15
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -23,7 +23,9 @@ jobs:
           persist-credentials: false
       - name: Projeyi oluştur
         run: |
-          xcodebuild -version
+          ls -d /Applications/Xcode*
+          x=$(ls -d /Applications/Xcode_26*.app | grep -vi beta | sort -V | tail -1); sudo xcode-select -s "$x"
+          xcodebuild -version; xcodebuild -showsdks | grep -i 'iOS '
           command -v xcodegen || brew install xcodegen
           cd ios && xcodegen generate
       - name: Derle ve içindeki oyunu denetle
@@ -48,15 +50,20 @@ jobs:
           xcrun simctl install "$id" "$RUNNER_TEMP/sim/Build/Products/Debug-iphonesimulator/Moolk.app"
           mkdir -p ekran
           # Giriş iki kez açılır: ikincisi kaydın durduğunu gösterir
-          for s in giris giris ahir sagim kazan tezgah dagitim satis aksam; do
+          for s in giris giris olay ahir sagim kazan tezgah dagitim satis aksam; do
             cikti="$RUNNER_TEMP/$s.txt"; rm -f "$cikti"
             SIMCTL_CHILD_SAHNE="$s" xcrun simctl launch --terminate-running-process --stdout="$cikti" "$id" "$BUNDLE_ID"
             for _ in $(seq 1 24); do grep -q DENEME "$cikti" 2>/dev/null && break; sleep 3; done
             xcrun simctl io "$id" screenshot "ekran/$s.png"
             cat "$cikti"
           done
+          # Ekranları küçültüp kayda yazar
+          for s in giris ahir sagim kazan tezgah dagitim satis aksam; do
+            sips -s format jpeg -s formatOptions 60 --resampleWidth 400 "ekran/$s.png" --out "$RUNNER_TEMP/$s.jpg" >/dev/null
+            echo "RESIM $s $(base64 -i "$RUNNER_TEMP/$s.jpg" | tr -d '\n')"
+          done
           grep -q '"oncekiAcilis":"1"' "$RUNNER_TEMP/giris.txt"
-          ! grep -L '"hatalar":\[\]' "$RUNNER_TEMP"/{giris,ahir,sagim,kazan,tezgah,dagitim,satis,aksam}.txt | grep .
+          ! grep -L '"hatalar":\[\]' "$RUNNER_TEMP"/{giris,olay,ahir,sagim,kazan,tezgah,dagitim,satis,aksam}.txt | grep .
       - uses: actions/upload-artifact@v4
         if: always()
         with:

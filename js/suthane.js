@@ -39,11 +39,29 @@ function comlek(x,y,s=1,o={}){// mavi sırlı yoğurt çömleği
  yer(x,y,s,()=>{const p=P2('M-40,-58C-58,-44 -56,-8 -34,0L34,0C56,-8 58,-44 40,-58Z');b_(p,R_.mavi,{d:8,k:'#1f3a55'});g.save();g.clip(p);g.fillStyle='#faf8f1';g.fill(P2(`M-70,-40${'q7,-8 14,0t14,0'.repeat(5)}V-14${'q-7,8 -14,0t-14,0'.repeat(5)}Z`));for(const a of[-30,0,30])papatya(a,-27,4.6,'#d6a23a',R_.yonca,0);g.restore();kontur(p);
  boya(elips(0,-58,45,13),'#6a88a4',{g:0,w:2.5});const q=elips(0,-58,36,9);g.fillStyle=o.bos?'#1c4566':'#faf8f1';g.fill(q);if(!o.bos){g.save();g.clip(q);E(0,-52,34,8,'#faf8f1');cizgi('M-20,-59q10,-5 20,0t18,0',1.8,'#aec2cb');g.restore()}kontur(q,1.9);
  if(o.ortu){const z=P2('M-50,-60C-46,-82 46,-82 50,-60C54,-48 50,-40 46,-36L36,-44L24,-34L12,-43L0,-33L-12,-43L-24,-34L-36,-44L-46,-36C-50,-40 -54,-48 -50,-60Z');b_(z,'#faf8f1',{d:6});g.save();g.clip(z);for(let i=-3;i<4;i++)for(let j=0;j<4;j++)E(i*16+(j%2)*8,-76+j*12,3.2,3.2,R_.yonca);g.restore();kontur(z);cizgi('M-46,-57Q0,-44 46,-57',4.4);cizgi('M-46,-57Q0,-44 46,-57',2,'#d6a23a')}})}
-function peynir(x,y,s=1,o={}){// beyaz peynir kalıbı, yeşil emaye tabakta
+function peynir(x,y,s=1,o={}){// beyaz peynir kalıbı, sarı emaye tabakta
  yer(x,y,s,()=>{b_('M-80,-15H80Q74,2 54,2H-54Q-74,2 -80,-15Z','#cf9730',{d:4,k:'#8a4a22'});const w=o.w||104,a=-w/2-6;
  b_(`M${a},-54L${a+22},-72L${a+w+22},-72L${a+w},-54Z`,'#faf8f1',{g:0});b_(`M${a+w},-54L${a+w+22},-72L${a+w+22},-28L${a+w},-12Z`,'#e9d8ae',{g:0});b_(`M${a},-54L${a+w},-54L${a+w},-12L${a},-12Z`,'#edeadf',{d:6});
  for(const[q,r,t]of[[.2,-38,2.6],[.36,-24,2],[.58,-42,2],[.74,-26,2.8],[.88,-41,1.8]])E(a+w*q,r,t,t*.75,'#d0ae5f');
  for(let i=1;i<4;i++)cizgi(`M${a+w*i/4+22},-72l-22,18`,1.4,'#d0bc82')})}
+/* tahtada kesilenler: ön, üst, yan yüz, delik rengi */
+const BLOK_R={peynir:{on:'#edeadf',ust:'#faf8f1',yan:'#e9d8ae',delik:'#d0b36a'},kasar:{on:'#dfb457',ust:'#ecd08a',yan:'#cf9730',delik:'#b9833c'},tereyag:{on:'#efd98a',ust:'#f7ebb8',yan:'#ddbd5c',delik:'#e2c468'}};
+function kasar(x,y,s=1,o={}){// kaşar tekeri: üstü damgalı, kestikçe dilimi eksilir. kg: kalan
+ const v=cl((o.kg??2)/2);yer(x,y,s,()=>{if(o.tabak!==0)b_('M-72,-12H72Q66,4 46,4H-46Q-66,4 -72,-12Z','#658649',{d:4,k:'#2d401b'});
+ if(v>.97){b_('M-56,-50V-20C-56,2 56,2 56,-20V-50Z','#dfb457',{d:9,k:'#8a4a22'});cizgi('M-55,-34C-50,-14 50,-14 55,-34',1.6,'#b9833c');boya(elips(0,-50,56,19),'#ecd08a',{g:0});kontur(elips(0,-50,43,13),1.6,'#b9833c');inekBas(0,-49,.2,'benek')}
+ else{const a=lerp(.35,2.75,v),c=Math.cos(a)*56,e=Math.sin(a)*19;b_(`M0,-50L56,-50V-20L0,-20Z`,'#ead9a2',{d:5,k:'#8a4a22'});b_(`M56,-50V-20C56,${-20+e*.2} ${lerp(56,c,.4)},${-18+e*.9} ${c},${-20+e}V${-50+e}C${lerp(56,c,.4)},${-48+e*.9} 56,${-50+e*.3} 56,-50Z`,'#dfb457',{d:5,k:'#8a4a22'});b_(`M0,-50L${c},${-50+e}V${-20+e}L0,-20Z`,'#f1e3b4',{d:4,k:'#8a4a22'});const p=new Path2D();p.moveTo(0,-50);p.ellipse(0,-50,56,19,0,0,a);p.closePath();boya(p,'#ecd08a',{g:0});for(const[q,r]of[[.3,-38],[.6,-30]])E(c*q,r+e*q,2.4,2,'#cf9730')}})}
+function tereyag(x,y,s=1,o={}){// oyma kalıptan çıkmış çiçekli tereyağı, tahta tabakta
+ const w=(o.w||88),a=-w/2-5;yer(x,y,s,()=>{b_('M-66,-10H66L58,2H-58Z','#b98a56',{d:4,k:'#5d3a20'});
+ b_(`M${a},-46L${a+16},-60L${a+w+16},-60L${a+w},-46Z`,'#f7ebb8',{g:0});b_(`M${a+w},-46L${a+w+16},-60V-22L${a+w},-9Z`,'#ddbd5c',{g:0});b_(`M${a},-46H${a+w}V-9H${a}Z`,'#efd98a',{d:6,k:'#8a4a22'});
+ if(w>60){kontur(kutu(a+7,-41,w-14,27,6),1.6,'#c79c3a');for(const q of w>80?[-22,0,22]:[-11,11])papatya(a+w/2+q,-27,4.6,'#faf3d2','#cf9730',0)}else cizgi(`M${a+6},-28H${a+w-6}`,1.6,'#c79c3a')})}
+function kaymak(x,y,s=1){// lüle kaymak, bakır tabakta, üstünde bal
+ yer(x,y,s,()=>{b_('M-50,-14H50C46,0 30,3 0,3C-30,3 -46,0 -50,-14Z','#b5673a',{d:5,k:'#5d2a18'});boya(elips(0,-14,50,10),'#cf8a55',{g:0});
+ for(const[a,b,r]of[[-22,-20,17],[21,-20,17],[0,-31,18]]){b_(`M${a-r-5},${b+8}C${a-r-9},${b-14} ${a+r+4},${b-16} ${a+r+6},${b+6}C${a+r+2},${b+13} ${a-r},${b+14} ${a-r-5},${b+8}Z`,'#fbf6e6',{d:4,k:'#8a6a4a'});cizgi(`M${a+4},${b+7}c-9,1 -11,-11 -2,-11c8,0 8,9 1,8`,1.8,'#cdb98d')}
+ b_('M-12,-42C-4,-50 12,-48 16,-40C22,-32 18,-22 13,-22C9,-22 11,-31 5,-31C0,-31 1,-20 -4,-20C-9,-20 -6,-32 -12,-34C-17,-36 -16,-40 -12,-42Z','#d6962c',{g:0,w:1.8});E(0,-40,5,2,'#f0c566')})}
+// sıcak su leğeni: içinde yoğrulan kaşar hamuru. o.top: hamur ne kadar toplandı
+function legen(x,y,s=1,o={}){yer(x,y,s,()=>{for(const q of[-1,1]){cizgi(`M${q*66},-34C${q*90},-36 ${q*88},-14 ${q*62},-16`,9);cizgi(`M${q*66},-34C${q*90},-36 ${q*88},-14 ${q*62},-16`,4.4,'#c97f4a')}
+ b_('M-72,-44C-70,-12 -50,0 -34,0H34C50,0 70,-12 72,-44Z','#c97f4a',{d:9,k:'#5d2a18'});cizgi('M-66,-24C-40,-14 40,-14 66,-24',1.8,'#8a4a22');boya(elips(0,-44,73,17),'#dfa06c',{g:0});const q=elips(0,-44,63,12.5);g.fillStyle=o.sut?'#f3efe0':'#a5c5d7';g.fill(q);
+ g.save();g.clip(q);if(!o.sut){E(-18,-46,24,4,'#c8dde8');E(26,-42,16,3,'#c8dde8')}else E(0,-44+lerp(12,1,o.sut),62,12,SUT);g.restore();kontur(q,1.9)})}
 function ayran(x,y,s=1){// yeşil emaye bardak, köpüklü, nane yapraklı
  yer(x,y,s,()=>{const p=P2('M-29,-64L-22,-6Q-21,0 -14,0L14,0Q21,0 22,-6L29,-64Z');b_(p,'#617b4c',{d:7,k:'#20453c'});g.save();g.clip(p);R(-40,-9,80,14,0,'#faf8f1');R(-40,-50,80,4,0,'#faf8f1');for(const a of[-14,0,14])papatya(a,-28,4,'#faf8f1','#d6a23a',0);g.restore();kontur(p);
  b_('M-32,-64C-36,-76 -22,-84 -14,-78C-8,-90 10,-90 14,-79C24,-84 36,-75 32,-64C20,-57 -20,-57 -32,-64Z','#faf8f1',{d:4});E(-11,-72,3,2.6,'#c8d5dc');E(3,-68,2.6,2.2,'#c8d5dc');
@@ -69,6 +87,11 @@ const kapakP=(x,y,s,o)=>sp('kapak',x,y,s,[-24,-20,48,36],()=>kapakCiz(),o);
 const kalipBos=()=>{b_('M-66,-50L-50,-68L76,-68L66,-50Z','#3f5928',{g:0});b_('M-66,-50L66,-50L60,0L-60,0Z','#658649',{d:7,k:'#2d401b'});for(let j=0;j<3;j++)for(let i=0;i<8;i++)E(-45+i*13,-27+j*10,2.9,2.9,'#3f5928');boya(kutu(-70,-54,140,12,5),'#799561',{g:0,w:2.2})};
 // bezli, demir ağırlıklı kalıp: yarını bekleyen peynir
 const kalipKapali=()=>{kalipBos();b_('M-66,-54C-60,-74 60,-74 66,-54L74,-42L52,-50L30,-40L6,-50L-16,-40L-40,-50L-72,-42Z','#faf8f1',{d:5});b_('M-30,-66L-26,-92H26L30,-66Z','#5b7d90',{d:6});b_('M-9,-92V-100Q-9,-108 0,-108Q9,-108 9,-100V-92Z','#5b7d90',{g:0});Y('1 kg',0,-78,15,'#faf8f1')};
+// bezli tahta rafta bekleyen kaşar tekeri
+const kasarBekler=()=>{b_('M-66,-8H66V0H-66Z','#b98a56',{d:3,k:'#5d3a20'});kasar(0,-6,1,{tabak:0});b_('M-60,-54C-58,-78 58,-78 60,-54L68,-38L50,-44L30,-32L8,-42L-14,-32L-36,-44L-64,-36Z','#faf8f1',{d:5});for(let i=0;i<7;i++)cizgi(`M${-48+i*16},-66l3,14`,1.6,'#a93b3288')};
+// oyma tereyağı kalıbı ve üstündeki baskı kolu
+const oymaKalip=()=>{b_('M-66,-34H66L58,0H-58Z','#b98a56',{d:7,k:'#5d3a20'});boya(kutu(-72,-42,144,13,5),'#cda06c',{g:0,w:2.2});for(const q of[-36,0,36])papatya(q,-14,6,'#dcb98a','#8a5a30',0)};
+const oymaBaski=()=>{boya(kutu(-7,-62,14,46,5),'#cda06c',{d:3});boya(elips(0,-64,15,10),R_.yonca,{d:4});b_('M-52,-20H52L48,0H-48Z','#cda06c',{d:6,k:'#5d3a20'});for(const q of[-28,0,28])papatya(q,-9,4.4,'#e6cda3','#8a5a30',0)};
 // sarı boyalı yayık
 const yayikGovde=()=>{b_('M-24,-66L-34,0L34,0L24,-66Z',R_.yag,{d:7,k:'#8a4a22'});papatya(0,-31,6.5,'#faf8f1',R_.yonca);boya(kutu(-29,-52,58,8,3),R_.mavi,{g:0,w:2});boya(kutu(-34,-13,68,8,3),R_.mavi,{g:0,w:2});boya(elips(0,-67,26,7),'#ddc583',{g:0});const q=elips(0,-67,19,4.6);g.fillStyle='#9e7837';g.fill(q);kontur(q,1.6)};
 const yayikKol=()=>{boya(kutu(-4,-60,8,72,4),'#faf8f1',{d:3});boya(kutu(-15,-69,30,12,6),R_.yonca,{d:3})};
@@ -98,7 +121,7 @@ function kap2(x,y,w,h,ad,ic){const p=kutu(x+2,y+2,w-4,h-8,22);g.fillStyle='#7f33
  yerGolge(x+w/2+3,y+h-34,w*.27,6);ic(x+w/2,y+h-34,Math.min(1.12,(h-40)/70));let b=20;g.font=`800 ${b}px "Baloo 2",sans-serif`;while(g.measureText(ad).width>w-30)g.font=`800 ${--b}px "Baloo 2",sans-serif`;const e=g.measureText(ad).width+26;kagit(x+w/2-e/2,y+h-30,e,28,14,'#faf8f1');Y(ad,x+w/2,y+h-15.5,b,INK)}
 const kutuIc={
  kapak:(x,y,k)=>yer(x,y,k,()=>{for(const[a,b,c]of[[-26,-40,R_.yonca],[24,-40,R_.mavi],[-2,-52,R_.yag],[4,-38,R_.yonca]])yer(a,b,1.15,()=>kapakCiz(c));b_('M-46,-32H46L38,0H-38Z','#faf8f1',{d:5});R(-42,-16,84,5,0,R_.mavi)}),
- comlek:(x,y,k)=>comlek(x,y,k*1.02,{bos:1}),kalip:(x,y,k)=>yer(x,y,k*.86,kalipBos),yogurtM:(x,y,k)=>yer(x,y,k*1.06,mayaKase),peynirM:(x,y,k)=>yer(x,y,k*.86,mayaSisesi),tuz:(x,y,k)=>yer(x,y,k,tuzCuvali),su:(x,y,k)=>yer(x,y,k*.92,surahi)};
+ comlek:(x,y,k)=>comlek(x,y,k*1.02,{bos:1}),kalip:(x,y,k)=>yer(x,y,k*.86,kalipBos),yogurtM:(x,y,k)=>yer(x,y,k*1.06,mayaKase),peynirM:(x,y,k)=>yer(x,y,k*.86,mayaSisesi),tuz:(x,y,k)=>yer(x,y,k,tuzCuvali),legen:(x,y,k)=>legen(x,y-2*k,k*.74),su:(x,y,k)=>yer(x,y,k*.92,surahi)};
 // üstünde çalışılan mavi emaye tepsi
 function tahtaP(x,y,w,h){R(x+4,y+7,w,h,26,'#2a2f3a30');boya(kutu(x,y,w,h,26),'#faf8f1',{d:6});const p=kutu(x+9,y+9,w-18,h-18,19);boya(p,'#9cbdcf',{d:7,k:R_.koyu,w:2});g.save();g.clip(p);leke(x+w/2,y+h/2,w*.4,h*.4,'#faf8f1',.34);g.restore()}
 // mayalama dolabı: içi sıcak, camı açık
@@ -115,3 +138,11 @@ function ahirEv(x,y,s,gece){yer(x,y,s,()=>{b_('M-96,0L-96,-84L0,-142L96,-84L96,0
 // kapalı dükkân: iki kanatlı mavi ahır kapısı, kalp oyuklu
 function kapiKanat(x,y,w,h){boya(kutu(x,y,w,h,4),R_.mavi,{d:9,k:'#1f3a55'});g.save();g.beginPath();g.rect(x,y,w,h);g.clip();for(let q=x+34;q<x+w-6;q+=34)cizgi(`M${q},${y}V${y+h}`,1.8,'#274a6b');const e=22;for(const[a,b,c,d_]of[[x,y,w,e],[x,y+h-e,w,e],[x,y,e,h],[x+w-e,y,e,h]])R(a,b,c,d_,0,'#faf8f1');g.restore();cizgi(`M${x+e},${y+e}H${x+w-e}V${y+h-e}H${x+e}Z`,2);kontur(kutu(x,y,w,h,4),2.4);
  const X=x+w/2,Z=y+h*.72,s=Math.min(1.5,h/230);yer(X,Z,s,()=>b_('M0,24C-34,2 -26,-26 -8,-22C-3,-21 0,-16 0,-12C0,-16 3,-21 8,-22C26,-26 34,2 0,24Z','#bcd2dd',{g:0,w:2.4}))}
+/* ---- olay günlerinin görüntüsü ---- */
+// ip boyunca üçgen bayraklar
+function bayraklar(x0,x1,y,sark=26,n=12){cizgi(`M${x0},${y}Q${(x0+x1)/2},${y+sark*2} ${x1},${y}`,2);for(let i=0;i<n;i++){const t=(i+.5)/n,X=lerp(x0,x1,t),Z=y+4*sark*t*(1-t);b_(`M${X-13},${Z-2}L${X+13},${Z-1}L${X},${Z+25}Z`,[R_.yonca,'#faf8f1',R_.yag,R_.mavi][i%4],{d:3,w:1.8})}}
+function pazarTezgah(x,y,s,c,mal){yer(x,y,s,()=>{for(const q of[-52,52])boya(kutu(q-3,-96,6,96,2),'#b98a56',{g:0,w:1.8});boya(kutu(-60,-36,120,36,4),'#b98a56',{d:5,k:'#5d3a20'});for(let i=-2;i<3;i++)for(const[a,b]of[[0,-40],[-7,-36],[7,-36]])boya(elips(i*22+a,b,7,7),mal[(i+2)%mal.length],{g:0,w:1.4});
+ for(let i=0;i<6;i++)b_(`M${-66+i*22},-98L${-56+i*18.6},-124H${-37+i*18.6}L${-44+i*22},-98Q${-55+i*22},-86 ${-66+i*22},-98Z`,i%2?'#faf8f1':c,{d:3,w:1.8})})}
+// pencereden görünen yağmur, her karede kayar
+function yagmurCiz(x,y,w,h,k=1){g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.fillStyle='rgba(58,78,98,.3)';g.fillRect(x,y,w,h);g.strokeStyle='#e4edf2b8';g.lineWidth=2.2;g.lineCap='round';g.beginPath();for(let i=0;i<46*k;i++){const a=(i*97.3)%w,v=620+(i*53)%240,b=((i*131+(az?0:G.sn*v))%(h+60))-40;g.moveTo(x+a,y+b);g.lineTo(x+a-5,y+b+22)}g.stroke();g.restore()}
+const canCiz=()=>{cizgi('M0,-6V8',5);b_('M-17,6H17L29,58H-29Z',R_.yag,{d:7,k:'#8a4a22'});cizgi('M-23,34H23',2,'#8a4a22');boya(elips(0,64,8,8),'#7f5a2a',{g:0});b_('M-33,55H33V62H-33Z',R_.yag,{d:3,w:2})};

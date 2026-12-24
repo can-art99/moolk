@@ -1,22 +1,21 @@
-Yeni: Möölk'ün kendi sesleri ve müziği.
+Bu sürümde: üç yeni ürün, köylüler, günlük olaylar ve oyunun kendi sesleri.
 
-• Her ineğin böğürtüsü farklı, sabah horoz ötüyor, ahırda arada tavuklar gıdaklıyor.
-• Sağım, güğüm, şişe, çömlek, kazan, yayık, peynir ve para sesleri oyuna özel. Güğüm doldukça sağım sesi değişiyor.
-• Dükkân kapısında inek çanı var, süt arabası korna çalıp gidiyor.
-• Köy ezgisi baştan yazıldı. Akşam olunca müzik kısılıyor, cırcır böcekleri başlıyor.
+Yeni ürünler
+• Kaymak: süt kaynayınca kepçeyi üstünde gezdir, tabağa toplansın.
+• Tereyağı: iki tabak kaymağı yayıkta döv, sonra kalıba bas.
+• Kaşar: hamuru sıcak leğende yoğur, iki gün beklet, kiloyla sat.
+• Vitrin yedi ürüne göre bölündü, peynir gibi kaşar ve tereyağı da kesilip tartılıyor.
 
-Oyun
+Köy
+• Muhtar, öğretmen, çocuk, değirmenci, yazmalı teyze ve davulcu dükkâna geliyor. Herkesin sevdiği ürün başka.
+• 4. günden sonra bazı sabahlar olay var: pazar, yağmur, düğün ve kaçan inek.
 
-• Dikey oynanır: inekleri sağ, sütü kazanda kaynat, şişele, yoğurt ve peynir mayala, sonra dükkânda sat.
-• Yoğurt aynı gün tutar, peynir ertesi güne hazır olur.
-• Para biriktikçe akşamları yeni inek, yeni ürün ve süt arabası alınır.
-• Giriş ekranındaki "Deneme: 8. gün" düğmesi her şeyi açık gösterir, kendi oyununa dokunmaz.
-• Müşteriler ve eşyalar geçici. Köy görünümü sonraki sürümlerde gelecek.
+Sesler
+• Sağım, şişe, kazan, yayık ve inek sesleri Möölk'e özel. Köy ezgisi yeni.
 
 Lütfen dene
-• Mat renkler telefonda nasıl duruyor?
-• Oyun akıcı mı, takılma oluyor mu?
-• Üstteki yazılar ve alttaki düğmeler rahat görünüp basılıyor mu?
-• Hangi ses fazla yüksek, kısık ya da rahatsız edici? Müzik uzun oynayınca sıkıyor mu?
-• Oyunu kapatıp açınca kaldığın yerden sürüyor mu?
-• Süt sağmak, karıştırmak ve peynir kesmek parmakla rahat mı?
+• Girişteki "Deneme: 10. gün" her şeyi açık gösterir. Her yeni günde sıradaki olay gelir, kendi oyununa dokunmaz.
+• Kaymak toplamak, tereyağı dövmek ve kaşar yoğurmak rahat mı, uzun mu sürüyor?
+• Vitrinde yedi ürün yan yana kolay seçiliyor mu?
+• Hangi ses fazla yüksek ya da rahatsız edici?
+• Eski oyunun kaldığı yerden sürüyor mu?

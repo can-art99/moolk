@@ -13,7 +13,17 @@ const SOZ={
   sporcu:['On kilometre koştum. %s lütfen.','Bir soluklanayım. %s ver.','Antrenmandan geldim. %s alayım.'],
   veteriner:['İneklerin sapasağlam. %s lütfen.','Buzağı muayenesinden geldim. %s ver.','Çantam arabada kaldı. %s alayım.'],
   ciftci:['Traktör çalışıyor! %s ver.','Yoncayı biçtim geldim. %s lütfen.','Tarlaya dönüyorum. %s alayım.'],
-  ressam:['Çayırın resmini yapıyorum. %s lütfen.','Işık kaçmadan döneyim. %s ver.','Boyalar kurusun. %s alayım.']},
+  ressam:['Çayırın resmini yapıyorum. %s lütfen.','Işık kaçmadan döneyim. %s ver.','Boyalar kurusun. %s alayım.'],
+  muhtar:['Köy işleri bekler. %s lütfen.','Mühür cebimde, acelem var. %s ver.','Bu dükkân köyün gururu. %s alayım.','Misafirim kaymakam. %s lütfen.'],
+  ogretmen:['Çocuklar teneffüste. %s lütfen.','Zil çalmadan döneyim. %s ver.','Yarın sütü anlatacağım. %s alayım.','Defterler okunacak. %s lütfen.'],
+  cocuk:['Annem yolladı! %s ver.','Paramı saydım, tam! %s lütfen.','Koşa koşa geldim. %s alayım.','İneği sevebilir miyim? %s de ver.'],
+  degirmenci:['Unum rüzgârdan. %s ver.','Değirmen dönüyor, ben acıktım. %s lütfen.','Üstüm başım un. %s alayım.','Ekmek benden, %s senden.'],
+  yazmali:['Elimin emeği yün bu. %s ver.','Tandırı yaktım geldim. %s lütfen.','Gelinime söz verdim. %s alayım.','Kilimin ipi bitti. %s lütfen.'],
+  davulcu:['Güm güm! %s lütfen.','Davul susar, ben susmam. %s ver.','Akşama düğün var. %s alayım.','Ritmi bozmadan. %s lütfen.']},
+ dugun:['Düğünümüz var! Listem uzun, yetişir mi?','Bu akşam evleniyorum! Hepsi lazım.','Halay başlamadan şunları alayım.'],
+ liste:['Çok güzel, gerisi listede.','Harikasın, sıradaki gelsin.','Eline sağlık, biraz daha var.'],
+ pazarM:['Pazardan dönüyorum. %s lütfen.','Tezgâhımı kurdum geldim. %s ver.','Pazar kalabalık. %s alayım.'],
+ yagmurM:['Sırılsıklam oldum. %s ver.','Yağmurdan sana sığındım. %s lütfen.','Şemsiyem uçtu gitti! %s alayım.'],
  iyi:['Tam istediğim gibi, sağ ol!','Eline sağlık!','Ne kadar taze, bayıldım!','Yarın yine buradayım!','Çocuklar buna bayılacak!','Köydeki tadı aldım!'],
  orta:['Eline sağlık.','Sağ ol, kolay gelsin.','Teşekkürler, afiyetle yeriz.'],
  zayif:['Eh, idare eder...','Daha iyisini yaparsın.','Bir dahakine daha iyi olur.'],
@@ -36,7 +46,7 @@ function sozSec(liste,s='',en=2){
  const [k,y]=pick(a.slice(0,Math.ceil(a.length/2)));SOZ_SON[k]=++sozSira;return y;
 }
 const SAYI=['','bir','iki','üç','dört'];
-const birimAd=(q,n)=>q.u==='sut'?SAYI[n]+' şişe süt':q.u==='yogurt'?SAYI[n]+' çömlek yoğurt':q.u==='ayran'?SAYI[n]+' ayran':(q.kg===.5?'yarım kilo':q.kg===1?'bir kilo':'bir buçuk kilo')+' peynir';
+const birimAd=(q,n)=>q.u==='kaymak'?SAYI[n]+' tabak kaymak':q.u==='sut'?SAYI[n]+' şişe süt':q.u==='yogurt'?SAYI[n]+' çömlek yoğurt':q.u==='ayran'?SAYI[n]+' ayran':(q.kg===.5?'yarım kilo':q.kg===1?'bir kilo':'bir buçuk kilo')+' '+ad2(q.u);
 function siparisYaz(l){
  const n={};for(const q of l)if(!q.ok){const k=q.u+(q.kg||'');(n[k]??={q,n:0}).n++}
  const p=Object.values(n).map(z=>birimAd(z.q,z.n).replace(/ /g,'\u00a0'));

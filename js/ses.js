@@ -30,9 +30,10 @@ const Ses={ac:null,acik:true,buf:{},son:{},hal:{},kat:null,
  moo(ir,ara=0,gec=0){this.cal('moo'+(ir||pick(G.s.inek).ir),ara,1,gec)},
  // Köyün sesi: gündüz kuş, uzak çan ve tavuk, akşam cırcır böceği. Akşam ezgi geri çekilir.
  ortam(){
-  if(!this.kat)return;const o=G.ekran,p=G.panel?.4:1,gun=o==='giris'?.8:o==='oyun'?({ahir:1,sagim:.9,dukkan:.55}[G.gor]??.25)*p:0,gece=o==='aksam'?1:0,e=o==='aksam'?.55:1;
-  if(this.sonOrtam===gun+'/'+gece)return;this.sonOrtam=gun+'/'+gece;const t=this.ac.currentTime;
-  this.kat.gunduz.gain.setTargetAtTime(gun*SES_DUZEY.gunduz,t,.6);this.kat.gece.gain.setTargetAtTime(gece*SES_DUZEY.gece,t,.9);this.kat.muzik.gain.setTargetAtTime(e,t,.7)},
+  if(!this.kat)return;const o=G.ekran,p=G.panel?.4:1,gece=o==='aksam'?1:0,e=o==='aksam'?.55:1;let gun=o==='giris'?.8:o==='oyun'?({ahir:1,sagim:.9,dukkan:.55}[G.gor]??.25)*p:0;
+  const yag=o==='oyun'&&G.s.olay==='yagmur'?({dukkan:.8,ahir:1,sagim:1}[G.gor]??.6)*p:0;if(yag)gun*=.25;
+  if(this.sonOrtam===gun+'/'+gece+'/'+yag)return;this.sonOrtam=gun+'/'+gece+'/'+yag;const t=this.ac.currentTime;
+  this.kat.gunduz.gain.setTargetAtTime(gun*SES_DUZEY.gunduz,t,.6);this.kat.gece.gain.setTargetAtTime(gece*SES_DUZEY.gece,t,.9);this.kat.yagmur.gain.setTargetAtTime(yag*SES_DUZEY.yagmur,t,.8);this.kat.muzik.gain.setTargetAtTime(e,t,.7)},
  duzey(){if(!this.m)return;const t=this.ac.currentTime;try{this.m.gain.setTargetAtTime(G.ayar.ses?.9:0,t,.05);this.mz.gain.setTargetAtTime(G.ayar.muzik?AYAR.ses.muzik:0,t,.05)}catch(h){this.devreDisi(h)}}
 };
 // iPhone ses kilidini parmak kalkınca açar, basınca değil. İkisinde de denenir.
