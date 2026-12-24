@@ -23,7 +23,7 @@ Ahır → kazan → tezgâh (yoğurt aynı gün, peynir ertesi gün) → sabah d
 | `js/soz.js` | Müşteri sözleri |
 | `js/giris.js` | Dokunma ve sürükleme |
 | `js/ses.js` | Ses motoru |
-| `js/motor.js`, `js/renk.js` | Fırça, kontur, doku ve renk canlandırma |
+| `js/motor.js` | Fırça, kontur ve doku |
 | `js/baslat.js` | Boyutlandırma ve oyun döngüsü |
 
 Kayıt telefonda durur (`moolk-kayit`). Giriş ekranındaki "Deneme: 8. gün" düğmesi bu kayda hiç yazmaz.

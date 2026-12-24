@@ -44,12 +44,12 @@ function testGunu(){
 function testtenCik(){const q=oku(KAYIT);G.test=false;if(gecerli(q)){kayitAl(q);G.var=true}else{G.s=yeniOyun();G.var=false}G.ekran='giris';G.panel=null}
 
 /* ---- küçük bildirimler ---- */
-const yaz=(m,x,y,r='#fff3d6')=>{G.yazi.push({m,x,y,r,o:1.7});if(G.yazi.length>7)G.yazi.shift()};
+const yaz=(m,x,y,r='#ebe3d2')=>{G.yazi.push({m,x,y,r,o:1.7});if(G.yazi.length>7)G.yazi.shift()};
 const bildir=m=>{if(G.bilgi.at(-1)?.m!==m)G.bilgi.push({m,o:3})};
-const damla=(x,y,n=8,r='#fffdf6',h=1)=>{if(!az)for(let i=0;i<n;i++)G.par.push({x,y,vx:rnd(-90,90)*h,vy:rnd(-170,-40)*h,b:rnd(2.5,6),r,o:1})};
+const damla=(x,y,n=8,r='#f7f5ee',h=1)=>{if(!az)for(let i=0;i<n;i++)G.par.push({x,y,vx:rnd(-90,90)*h,vy:rnd(-170,-40)*h,b:rnd(2.5,6),r,o:1})};
 // Bir şeyin bir yerden bir yere uçması. f(x,y,t) çizer, bit bitince çalışır.
 const ucur=(x,y,X,Y,f,o={})=>{if(az){o.bit?.();return}G.ucan.push({x,y,X,Y,f,t:-(o.gec||0),sure:o.sure||.32,yay:o.yay??40,bit:o.bit,gor:G.gor})};
-const para=(n,x,y)=>{G.s.para+=n;if(x!==undefined)yaz((n<0?'-':'+')+Math.abs(n)+' ₺',x,y,n<0?'#ffd2bd':'#ffe08a')};
+const para=(n,x,y)=>{G.s.para+=n;if(x!==undefined)yaz((n<0?'-':'+')+Math.abs(n)+' ₺',x,y,n<0?'#e3c0ad':'#ddc283')};
 
 /* ---- ahır ---- */
 function gugumGonder(i){
@@ -178,7 +178,7 @@ function ver(m,u){
   const o=m.kal/m.sab;m.cik=.01;m.ruh=m.k>.62?1:0;oz().must++;
   m.soz=sozSec(m.not==='tam'?SOZ.tam:m.not==='bol'?SOZ.bol:m.k>.88?SOZ.iyi:m.k>.62?SOZ.orta:SOZ.zayif);
   const b=m.k>.62&&(o>.5||m.hos)?Math.max(2,Math.round(m.ucret*(.08+(m.hos?.08:0)+(o>.7?.06:0)))):0;
-  if(b){s.para+=b;oz().bahsis+=b;yaz('bahşiş +'+b,MX(m)+104,L.yw-108,'#b9ecd2');Ses.cal('bahsis')}
+  if(b){s.para+=b;oz().bahsis+=b;yaz('bahşiş +'+b,MX(m)+104,L.yw-108,'#85a193');Ses.cal('bahsis')}
   s.sonraki=Math.min(s.sonraki,rnd(1.5,3.2));
  }else m.soz=sozSec(SOZ.kaldi,siparisYaz(m.s));
  return true;
