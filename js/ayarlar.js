@@ -24,5 +24,10 @@ const LISTE=[
  {id:'araba',ad:'Süt arabası',alt:'Sabah siparişleri',gun:4,bedel:700},
  {id:'inek3',ad:'Karakız',alt:'Üçüncü inek',gun:5,bedel:900,inek:'kara',once:'inek2'}];
 const INEK_AD={sari:'Sarıkız',benek:'Benekli',kara:'Karakız'};
-const SES_DOSYA={};for(const k of['tikla','para','kapi','olmadi','hazir','bahsis','gunsonu','tahta','susam','firca','hediye','kepenk','muzik'])SES_DOSYA[k]='ses/'+k+'.mp3';
-const SES_DUZEY={susam:.45,firca:.5,tikla:.7,buhar:.045,tahta:.8,para:.8,kapi:.7,olmadi:.6,kepenk:.7};
+// Oyunun kendi sesleri. Sayı, sesin kaç ayrı hali olduğudur: art arda aynısı çalmaz.
+const SES_HAL={tikla:2,fis:3,fisd:3,gugum:2,sise:3,kapak:2,comlek:2,tahta:2,kasa:1,dok:2,doldur:2,fokur:4,tas:1,karis:3,yay:3,kes:2,tuz:2,maya:1,kapi:2,para:2,bahsis:1,hazir:2,hediye:1,olmadi:2,kepenk:1,motor:1,gunsonu:1,tavuk:2};
+const SES_TEK=['moosari','moobenek','mookara','horoz'];
+// Döngüler dosyada iki ucundan .3 sn taşar, sn dönen kısmın süresidir.
+const SES_DONGU={muzik:110.76923,gunduz:26,gece:12.45};
+const SES_DOSYA={};for(const k in SES_HAL)for(let i=1;i<=SES_HAL[k];i++)SES_DOSYA[k+i]='ses/'+k+i+'.mp3';for(const k of SES_TEK.concat(Object.keys(SES_DONGU)))SES_DOSYA[k]='ses/'+k+'.mp3';
+const SES_DUZEY={tikla:.6,hazir:.7,bahsis:.8,maya:.7,kasa:.8,kepenk:.8,motor:.8,gunsonu:.85,hediye:.85,fis:.62,fisd:.62,gugum:.8,sise:.75,kapak:.75,dok:.75,doldur:.7,fokur:.16,tas:.8,karis:.55,yay:.5,tuz:.4,para:.7,kapi:.55,olmadi:.65,horoz:.4,tavuk:.24,moosari:.55,moobenek:.5,mookara:.5,buhar:.035,gunduz:.34,gece:.4};

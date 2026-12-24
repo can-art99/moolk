@@ -28,7 +28,7 @@ Ahır → kazan → tezgâh (yoğurt aynı gün, peynir ertesi gün) → sabah d
 
 Kayıt telefonda durur (`moolk-kayit`). Giriş ekranındaki "Deneme: 8. gün" düğmesi bu kayda hiç yazmaz.
 
-`ses/` içindeki mp3'lerin çoğu Taş Fırın'dan, geçici. Oyuna özel seslerle değişecek. Yazı tipi (Baloo 2) `font/` içinde, açık lisanslı.
+`ses/` içindeki bütün sesler ve müzik Möölk için yapıldı, kaynakları `ses/KAYNAK.txt` içinde. Yeniden üretmek için `ses-araci/`: önce `efekt.py`, sonra `muzik.py` ve `ezgi.py` (çalışma klasörü `/tmp/ses`, ezginin notaları `muzik.py` içinde). Yazı tipi (Baloo 2) `font/` içinde, açık lisanslı.
 
 ## iPhone uygulaması
 

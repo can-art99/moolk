@@ -14,9 +14,9 @@ const parmaklar=new Map();
 function cek(i,x,y){
  const q=G.s.inek[G.inekNo];if(!q||q.dol>=1||q.kal<=0){if(q?.dol>=1)Ses.cal('tikla',.3);return}
  // Sırayla çekmek tam verir, hep aynı memeyi çekmek yarım.
- const v=Math.min((SAG.son===i?.5:1)/AYAR.gugum.cekis,q.kal,1-q.dol);SAG.son=i;SAG.akis[i]=.34;q.dol+=v;q.kal-=v;Ses.cal('fis');
+ const v=Math.min((SAG.son===i?.5:1)/AYAR.gugum.cekis,q.kal,1-q.dol);SAG.son=i;SAG.akis[i]=.34;q.dol+=v;q.kal-=v;Ses.cal(q.dol>.5?'fisd':'fis',0,.94+q.dol*.16);
  const D=AL-1142;damla(i?336:258,D+936,4,'#faf8f1',.6);
- if(q.dol>=.999){q.dol=1;ogren('sagim');Ses.cal('hazir');damla(296,D+930,16);if(Math.random()<.6)Ses.cal('moo')}
+ if(q.dol>=.999){q.dol=1;ogren('sagim');Ses.cal('hazir');damla(296,D+930,16);if(Math.random()<.6)Ses.moo(q.ir,0,.25)}
 }
 function sagimBas(p,id){
  if(icinde(p,...L.kendi)){Ses.cal('tikla');git('ahir');return}
@@ -30,8 +30,8 @@ function sagimAdim(dt){for(const i of[0,1]){SAG.akis[i]=Math.max(0,SAG.akis[i]-d
 function bas(p,id){
  if(G.panel){const b=panelDugme();for(const k in b)if(icinde(p,...b[k])){Ses.cal('tikla');panelIs(k);return}return}
  if(G.ekran==='giris'){const b=girisDugme();
-  if(icinde(p,...b.ana)){Ses.cal('tikla');G.var?basla():bastan();Ses.cal('moo')}
-  else if(icinde(p,...b.test)){Ses.cal('tikla');testGunu();Ses.cal('moo')}
+  if(icinde(p,...b.ana)){Ses.cal('tikla');G.var?basla():bastan();Ses.moo('',0,.12)}
+  else if(icinde(p,...b.test)){Ses.cal('tikla');testGunu();Ses.moo('',0,.12)}
   else if(b.bastan&&icinde(p,...b.bastan)){Ses.cal('tikla');G.panel='sor'}return}
  if(G.ekran==='aksam'){
   if(G.sn-(G.aksamSn||0)<.7)return;
@@ -54,7 +54,7 @@ function ahirBas(p,n){
  const s=G.s;
  for(let i=0;i<3;i++){const y=L.by(i),q=s.inek[i];
   if(q){if(Math.abs(p.x-L.gx)<66&&p.y>y-150*L.gs&&p.y<y+48){n.ne='gonder';n.i=i;n.dol=q.dol;return}
-   if(p.x<L.gx-70&&p.y>y-L.bh+30&&p.y<y+46){if(q.dol>=1){bildir('Güğüm dolu, önce kazana götür');Ses.cal('olmadi',.5)}else if(q.kal<=0){bildir(INEK_AD[q.ir]+' bugünlük sütünü verdi');Ses.cal('moo',1)}else{Ses.cal('tikla');G.inekNo=i;SAG.son=-1;git('sagim')}return}}
+   if(p.x<L.gx-70&&p.y>y-L.bh+30&&p.y<y+46){if(q.dol>=1){bildir('Güğüm dolu, önce kazana götür');Ses.cal('olmadi',.5)}else if(q.kal<=0){bildir(INEK_AD[q.ir]+' bugünlük sütünü verdi');Ses.moo(q.ir,2)}else{Ses.cal('tikla');G.inekNo=i;SAG.son=-1;git('sagim')}return}}
   else if(i===s.inek.length){const z=LISTE.find(z=>z.inek&&!sah(z.id));if(z&&satinAlinir(z)&&icinde(p,...satinYer(i))){if(satinAl(z)){bildir(INEK_AD[z.inek]+' ahıra geldi');damla(L.ix,y-100,18,'#f0e3c2')}else bildir('Bunun için '+z.bedel+' ₺ gerek');return}}}
 }
 function kazanBas(p,n){

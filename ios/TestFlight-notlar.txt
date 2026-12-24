@@ -1,15 +1,22 @@
-Möölk'ün ilk TestFlight sürümü.
+Yeni: Möölk'ün kendi sesleri ve müziği.
+
+• Her ineğin böğürtüsü farklı, sabah horoz ötüyor, ahırda arada tavuklar gıdaklıyor.
+• Sağım, güğüm, şişe, çömlek, kazan, yayık, peynir ve para sesleri oyuna özel. Güğüm doldukça sağım sesi değişiyor.
+• Dükkân kapısında inek çanı var, süt arabası korna çalıp gidiyor.
+• Köy ezgisi baştan yazıldı. Akşam olunca müzik kısılıyor, cırcır böcekleri başlıyor.
+
+Oyun
 
 • Dikey oynanır: inekleri sağ, sütü kazanda kaynat, şişele, yoğurt ve peynir mayala, sonra dükkânda sat.
 • Yoğurt aynı gün tutar, peynir ertesi güne hazır olur.
 • Para biriktikçe akşamları yeni inek, yeni ürün ve süt arabası alınır.
 • Giriş ekranındaki "Deneme: 8. gün" düğmesi her şeyi açık gösterir, kendi oyununa dokunmaz.
-• Sesler, müşteriler ve eşyalar geçici. Oyuna özel sesler ve köy görünümü sonraki sürümlerde gelecek.
+• Müşteriler ve eşyalar geçici. Köy görünümü sonraki sürümlerde gelecek.
 
 Lütfen dene
 • Mat renkler telefonda nasıl duruyor?
 • Oyun akıcı mı, takılma oluyor mu?
 • Üstteki yazılar ve alttaki düğmeler rahat görünüp basılıyor mu?
-• Sesler çalıyor mu, sessize alınca susuyor mu?
+• Hangi ses fazla yüksek, kısık ya da rahatsız edici? Müzik uzun oynayınca sıkıyor mu?
 • Oyunu kapatıp açınca kaldığın yerden sürüyor mu?
 • Süt sağmak, karıştırmak ve peynir kesmek parmakla rahat mı?
