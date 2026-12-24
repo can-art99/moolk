@@ -23,7 +23,9 @@ jobs:
           persist-credentials: false
       - name: Projeyi oluştur
         run: |
-          xcodebuild -version
+          ls -d /Applications/Xcode*
+          x=$(ls -d /Applications/Xcode_26*.app | grep -vi beta | sort -V | tail -1); sudo xcode-select -s "$x"
+          xcodebuild -version; xcodebuild -showsdks | grep -i 'iOS '
           command -v xcodegen || brew install xcodegen
           cd ios && xcodegen generate
       - name: Derle ve içindeki oyunu denetle
