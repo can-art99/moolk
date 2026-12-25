@@ -601,6 +601,8 @@ function ciz(){
  g.translate(ox,oy);g.scale(S,S);g.save();g.beginPath();g.rect(0,oy?0:-40,W,H+(oy?0:80));g.clip();
  if(hazir){g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(donuk.c,0,0);g.restore()}
  else{sahneCiz();if(G.panel){donuk=donuk||{say:0,c:document.createElement('canvas')};if(++donuk.say>2&&!G.kayma){donuk.c.width=cv.width;donuk.c.height=cv.height;donuk.c.getContext('2d').drawImage(cv,0,0)}else if(donuk.say>2)donuk.say=1}}
- if(G.panel)panelCiz();kutlaCiz();
+ // Menünün kendisi de durağandır: bir kez çizilince o da resme katılır. Satır parlarken canlı kalır.
+ if(G.panel&&!(hazir&&donuk.tam)){panelCiz();if(hazir&&G.sn-(G.parla?.sn??-9)>1.2){donuk.c.getContext('2d').drawImage(cv,0,0);donuk.tam=1}}
+ kutlaCiz();
  g.restore();
 }
