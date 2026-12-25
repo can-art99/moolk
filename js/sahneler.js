@@ -374,8 +374,7 @@ function dukkan(){
  s.must.forEach(balonCiz);sohbetCiz();
  raflar(d?.ne==='raf'&&d.tasindi?d.u:null);
  if(kesVar()||yayVar()){G.mod==='yayik'?yayikTahta():kesTahta();
-  if(kesVar()&&yayVar())L.mod.forEach((k,i)=>{const on=(G.mod==='yayik')===!!i;boya(kutu(...k,14),on?'#faf8f1':'#7f332b',{d:4,w:2.3});const X=k[0]+k[2]/2,Y0=k[1]+k[3]-9;g.save();if(!on)g.globalAlpha=.7;i?yayikP(X,Y0+4,.34,.6):urunP(kesU(),X-2,Y0,.4);g.restore()})}
- if(s.ozelS)sepetDugme(L.sepet);
+  if(kesVar()&&yayVar())L.mod.forEach((k,i)=>{const on=(G.mod==='yayik')===!!i;boya(kutu(...k,14),on?'#faf8f1':'#7f332b',{d:4,w:2.3});const X=k[0]+k[2]/2,Y0=k[1]+k[3]-9;g.save();if(!on)g.globalAlpha=.7;i?yayikP(X,Y0+4,.34,.6):urunP(kesU(),X-2,Y0,.4);g.restore()});if(s.ozelS)sepetDugme(L.sepet)}
  else{const bos=L.kt[1]+L.kt[3]/2;if(!s.raf.sut.length&&!s.raf.yogurt.length)ipucu('Raf boş. Kazandan tezgâha süt hazırla',W/2,bos-14);else if(s.must.some(m=>!m.cik))ipucu('Ürünü müşteriye sürükle ya da dokun',W/2,bos-14)}
  if(!d&&ders('ver')&&s.must.some(m=>m.gir>=1&&!m.cik)&&s.raf.sut.length){const m=s.must.find(m=>!m.cik);if(m.s.some(q=>q.u==='sut'&&!q.ok))el([[60,L.ry-30],[MX(m),L.yw-90]],1.5)}
 }
