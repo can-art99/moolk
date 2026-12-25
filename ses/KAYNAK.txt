@@ -1,23 +1,38 @@
 Möölk ses kaynakları
 
 Müzik ve kısa ezgiler: Möölk için yazıldı. Çalgılar FluidR3 GM ses bankası (Frank Wen, MIT lisansı), bağlama ve vurmalılar kodla üretildi.
-Cam, sac, çömlek, ahşap, çan, para, tuz ve sağım sesleri: kodla üretildi.
 
-Saha kayıtları (hepsi CC0, kamu malı; Freesound'dan, ESC-50 derlemesi üzerinden alındı, kesilip işlendi):
-- Two bulls singing in the desert of Arizona / felix.blume / http://www.freesound.org/people/felix.blume/sounds/202111/
-- pouring_water_6.wav / vibe_crc / http://www.freesound.org/people/vibe_crc/sounds/51436/
+Hayvan, süt, kap, para, ateş, rüzgâr ve adım sesleri gerçek kayıtlardır. Hepsi CC0 (kamu malı), oyuna göre kesilip birleştirildi (ses-araci/gercek.py).
+
+Freesound kayıtları (ESC-50 derlemesi üzerinden):
+- sheep pasture.wav / odilonmarcenaro / http://www.freesound.org/people/odilonmarcenaro/sounds/121951/
+- car sharp horn.wav / cognito perceptu / http://www.freesound.org/people/cognito%20perceptu/sounds/17124/
 - ambience-Blaafarveverket 02-090721.wav / ra_gun / http://www.freesound.org/people/ra_gun/sounds/81269/
+- Pouring Into Glass.wav / Swoboman87 / http://www.freesound.org/people/Swoboman87/sounds/108451/
+- fire burning.mp3 / SoundCollectah / http://www.freesound.org/people/SoundCollectah/sounds/158476/
 - Cow mooing in south of France (Limousin) / felix.blume / http://www.freesound.org/people/felix.blume/sounds/163727/
-- bird chirps.wav / keweldog / http://www.freesound.org/people/keweldog/sounds/181132/
 - Chickens in the hen house, in a farm in the south of Patagonia / felix.blume / http://www.freesound.org/people/felix.blume/sounds/187549/
-- CrDr_005.wav / tec studios / http://www.freesound.org/people/tec%20studios/sounds/107120/
-- bird chirps4.wav / keweldog / http://www.freesound.org/people/keweldog/sounds/182795/
-- engine2_idle_loop2.wav / ReadeOnly / http://www.freesound.org/people/ReadeOnly/sounds/186936/
-- binaural-birds-06-05-2013.flac / dwareing / http://www.freesound.org/people/dwareing/sounds/187769/
+- 20120720Thunder.wav / daveincamas / http://www.freesound.org/people/daveincamas/sounds/161519/
+- KOFFIE1.wav / RTFS / http://www.freesound.org/people/RTFS/sounds/180453/
+- Fire Crackling 02.mp3 / kingsrow / http://www.freesound.org/people/kingsrow/sounds/182368/
+- Filling Teapot / LanDub / http://www.freesound.org/people/LanDub/sounds/182839/
+- Chickens.wav / ecfike / http://www.freesound.org/people/ecfike/sounds/183487/
+- engine2_down.wav / ReadeOnly / http://www.freesound.org/people/ReadeOnly/sounds/186938/
 - Chickens & Hens / musicradiocreative / http://www.freesound.org/people/musicradiocreative/sounds/197103/
-- Soft, Chilled Crickets Field Recording / rayjensen / http://www.freesound.org/people/rayjensen/sounds/202749/
-- Cock-a-doodle-doo / cocoricosound / http://www.freesound.org/people/cocoricosound/sounds/208021/
-- general birdsong.wav / keweldog / http://www.freesound.org/people/keweldog/sounds/223127/
+- 111224_04 wind.WAV / toiletrolltube / http://www.freesound.org/people/toiletrolltube/sounds/179496/
+- Distressed Mother Cow and Calves.wav / lolamadeus / http://www.freesound.org/people/lolamadeus/sounds/194899/
+- Sheep_in_field.aiff / zwier / http://www.freesound.org/people/zwier/sounds/200329/
 - WATER_INTO_GLASS_CLOSE_01.wav / justingregoire / http://www.freesound.org/people/justingregoire/sounds/205589/
+- Pouring beer into a glass / edhutschek / http://www.freesound.org/people/edhutschek/sounds/215634/
+- bird chirps.wav / keweldog / http://www.freesound.org/people/keweldog/sounds/181132/
+- bird chirps4.wav / keweldog / http://www.freesound.org/people/keweldog/sounds/182795/
+- binaural-birds-06-05-2013.flac / dwareing / http://www.freesound.org/people/dwareing/sounds/187769/
+- Soft, Chilled Crickets Field Recording / rayjensen / http://www.freesound.org/people/rayjensen/sounds/202749/
+- general birdsong.wav / keweldog / http://www.freesound.org/people/keweldog/sounds/223127/
 - Louisiana Rain 1.wav / uberhuberman / http://www.freesound.org/people/uberhuberman/sounds/21189/
 - medium heavey rain.wav / Walter_Odington / http://www.freesound.org/people/Walter_Odington/sounds/26222/
+
+Ses paketleri (CC0):
+- 100 CC0 SFX, 100 CC0 SFX #2, 100 CC0 metal and wood SFX, 80 CC0 RPG SFX, 30 CC0 SFX loops / rubberduck / opengameart.org
+- RPG Audio, Impact Sounds / Kenney / kenney.nl
+- Retail Therapy, Kitchen Knives, Bottle Plops, Pill Bottles / Ben Burnes (Abstraction), Mark Powers / abstractionmusic.com

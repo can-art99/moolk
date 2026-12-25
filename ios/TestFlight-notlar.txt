@@ -1,21 +1,22 @@
-Bu sürümde: yükseltmeler, başarımlar, titreşim ve ayarlar.
+Bu sürümde: gerçek sesler, yeni hayvanlar, mutfak, hava durumu, sohbetler ve yeni para dengesi.
 
-Yükseltmeler
-• Akşam ekranında "Yükselt" düğmesi var. Sekiz yükseltme, ikişer kademe: sağım makinesi, geniş vitrin, büyük kazan, gölgelik, sıcak dolap, bol yem, rahat yayık, süslü araba.
-• 3. günün akşamından başlayarak sırayla açılıyorlar.
+Yeni hayvanlar ve ürünler
+• Keçi (9. gün), koyun (12. gün) ve manda (15. gün). Ahırda "Ağıl" düğmesiyle geçiliyor.
+• Lor, sütlaç, dondurma, salep ve tulum peyniri. Sütlacı alınca Mutfak sekmesi açılıyor.
+• Vitrinin sağındaki sarı düğme öteki ürünleri gösteriyor.
 
-Başarımlar
-• 21 başarım, her birinin para ödülü var. Ödülü kurdeleli defterden alıyorsun: girişte, Mola'da ve akşam ekranında.
+Müşteriler ve olaylar
+• Turistler, genç, şoför, balıkçı, aşçı ve zabıta.
+• Omzunda sarı balon çıkan müşteriyle sohbet edebilirsin.
+• Mevsimler ve hava: sıcak, rüzgâr, yağmur, kar. Havaya göre istenen ürün değişiyor.
+• Özel siparişler, turist otobüsü, denetim, elektrik kesintisi ve buzağı.
 
-Titreşim ve ayarlar
-• Sağarken, kapak takarken, keserken, para gelirken telefon hafifçe titriyor.
-• Ses, müzik ve titreşim ayrı ayrı açılıp kapanıyor: girişteki çark ya da Mola > Ayarlar.
-
-Önceki sürümden
-• Kaymak, tereyağı, kaşar, köylü müşteriler, günlük olaylar ve oyunun kendi sesleri.
+Para
+• Yem ve malzeme gideri arttı, yükseltmeler üç kademeye çıktı, dört yeni yükseltme geldi.
 
 Lütfen dene
-• Girişteki "Deneme: 10. gün" 9.500 ₺ ile başlar, günü bitirince yükseltmeleri hemen alabilirsin.
-• Titreşim fazla mı, az mı? Hangi işte rahatsız ediyor?
-• Yükseltmelerin farkı hissediliyor mu, fiyatlar uygun mu?
+• Girişteki "Deneme: 16. gün" her şeyi açık başlatır.
+• Sesler gerçekçi mi, hangisi fazla yüksek ya da rahatsız edici?
+• Her akşam alacak bir şey bulabiliyor musun, para yetiyor mu, birikiyor mu?
+• Mutfak ve vitrin sayfaları kolay anlaşılıyor mu?
 • Eski oyunun kaldığı yerden sürüyor mu?

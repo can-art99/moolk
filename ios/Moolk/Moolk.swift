@@ -140,6 +140,9 @@ struct OyunGorunumu: UIViewRepresentable {
                  else if(sahne==='dagitim')G.gor='dukkan'
                  else if(sahne==='satis'){Object.assign(s.raf,{sut:[1,1,1,1,1],yogurt:[1,1,1],peynir:[{kg:2,k:1},{kg:2,k:1}],ayran:[1,1]});dukkanAc();G.gor='dukkan';gelsin();gelsin()}
                  else if(['ayar','yukselt','basari'].includes(sahne)){if(sahne==='yukselt'){yukselt(YUK[0]);yukselt(YUK[2])}G.panel=sahne;for(const t of['hafif','orta','sert','secim','tamam','uyari','hata']){Titret.son=Titret.buyuk=-999;Titret.ver(t)}}
+                 else if(sahne==='agil'){G.ahirS=1;s.hava='kar'}
+                 else if(sahne==='mutfak'){s.mut.pot={sut:2,kat:2,kar:.5};s.mut.firin[0]={u:'sutlac',n:3,t:1.1};s.mut.mahzen[0]={gun:15,k:1};G.gor='mutfak'}
+                 else if(sahne==='sohbet'){dukkanAc();G.gor='dukkan';s.hava='kar';gelsin();gelsin();for(const m of s.must){m.gir=1}s.must[0].soh=0;sohbetAc(s.must[0])}
                  else if(sahne==='aksam'){Object.assign(s.ozet,{must:14,kazanc:640,bahsis:58,dagitim:210});gunuKapat()}
                 }else{G.var=true;sakla()}
                 let kare=0;const t0=performance.now();await new Promise(r=>{const f=()=>{kare++;performance.now()-t0<3000?requestAnimationFrame(f):r()};f()});

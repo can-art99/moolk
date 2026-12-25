@@ -50,7 +50,7 @@ jobs:
           xcrun simctl install "$id" "$RUNNER_TEMP/sim/Build/Products/Debug-iphonesimulator/Moolk.app"
           mkdir -p ekran
           # Giriş iki kez açılır: ikincisi kaydın durduğunu gösterir
-          for s in giris giris olay ayar yukselt basari ahir sagim kazan tezgah dagitim satis aksam; do
+          for s in giris giris olay ayar yukselt basari ahir agil sagim kazan tezgah mutfak dagitim satis sohbet aksam; do
             cikti="$RUNNER_TEMP/$s.txt"; rm -f "$cikti"
             SIMCTL_CHILD_SAHNE="$s" xcrun simctl launch --terminate-running-process --stdout="$cikti" "$id" "$BUNDLE_ID"
             for _ in $(seq 1 24); do grep -q DENEME "$cikti" 2>/dev/null && break; sleep 3; done
@@ -58,7 +58,7 @@ jobs:
             cat "$cikti"
           done
           # Ekranları küçültüp kayda yazar
-          for s in giris ahir sagim kazan tezgah dagitim satis aksam; do
+          for s in giris ahir agil sagim kazan tezgah mutfak dagitim satis sohbet aksam; do
             sips -s format jpeg -s formatOptions 60 --resampleWidth 400 "ekran/$s.png" --out "$RUNNER_TEMP/$s.jpg" >/dev/null
             echo "RESIM $s $(base64 -i "$RUNNER_TEMP/$s.jpg" | tr -d '\n')"
           done

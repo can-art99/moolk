@@ -17,6 +17,7 @@ Ahır → kazan → tezgâh (yoğurt aynı gün, peynir ertesi gün) → sabah d
 | `js/ayarlar.js` | Bütün denge: süreler, fiyatlar, açılma günleri, ses dosyası listesi |
 | `js/durum.js` | Oyun kuralları ve kayıt |
 | `js/sahneler.js` | Ekranların yerleşimi ve çizimi |
+| `js/mutfak.js` | Mutfak: tarifler, fırın, bekleyen tulumlar |
 | `js/suthane.js` | Yüzeyler, eşyalar, ürünler (renkler `R_` içinde) |
 | `js/parca.js` | İnekler, gökyüzü ve ortak küçük parçalar |
 | `js/kisi.js` | Müşteriler |
@@ -35,11 +36,15 @@ Ahır → kazan → tezgâh (yoğurt aynı gün, peynir ertesi gün) → sabah d
 ## Ürünler ve olaylar
 
 - **Kaymak:** kaynayan sütün üstünden kepçeyle toplanır (dört şişeden bir tabak). **Tereyağı:** iki tabak kaymak yayıkta dövülür, oyma kalıba basılır. **Kaşar:** sıcak leğende yoğrulur, iki gün bekler.
-- **Olaylar** (4. günden sonra, akşamdan haber verilir): pazar, yağmur, düğün, bir de habersiz gelen kaçan inek. Kuralları `durum.js` içindeki "günlük olaylar" bölümünde, sayıları `AYAR.olay` içinde.
+- **Olaylar** (4. günden sonra, akşamdan haber verilir): pazar, düğün, turist otobüsü, denetim; habersiz gelenler kaçan inek, elektrik kesintisi ve buzağı. Kuralları `durum.js` içindeki "günlük olaylar" bölümünde, sayıları `AYAR.olay` içinde.
+- **Mutfak:** `TARIF` listesi. Süt, malzemeler sırayla, sonra elin işi. Sütlaç fırında kızarır (geç alınırsa yanar), tulum üç gün asılı bekler.
+- **Hava ve mevsim:** `HAVA` ve `MEVSIM`. `ist` o havada daha çok istenen ürünler. Mevsim yedi günde bir değişir.
+- **Sohbet ve özel sipariş:** `soz.js` içindeki `SOHBET` ve `OZEL` listeleri. Yeni satır eklemek yeterli.
+- **Para dengesi:** ürün başına gider `AYAR.malzeme`, hayvan başına `AYAR.yem`. Değişiklikten sonra `t5.js 50` ile elli gün denenir.
 
-Kayıt telefonda durur (`moolk-kayit`). Giriş ekranındaki "Deneme: 10. gün" düğmesi bu kayda hiç yazmaz.
+Kayıt telefonda durur (`moolk-kayit`). Giriş ekranındaki "Deneme: 16. gün" düğmesi bu kayda hiç yazmaz.
 
-`ses/` içindeki bütün sesler ve müzik Möölk için yapıldı, kaynakları `ses/KAYNAK.txt` içinde. Yeniden üretmek için `ses-araci/`: önce `efekt.py`, sonra `muzik.py` ve `ezgi.py` (çalışma klasörü `/tmp/ses`, ezginin notaları `muzik.py` içinde). Yazı tipi (Baloo 2) `font/` içinde, açık lisanslı.
+`ses/` içindeki müzik Möölk için yazıldı, efektler CC0 gerçek kayıtlardır, kaynakları `ses/KAYNAK.txt` içinde. Yeniden üretmek için `ses-araci/`: `gercek.py` gerçek kayıtlardan efektleri keser, `muzik.py` ve `ezgi.py` (çalışma klasörü `/tmp/ses`, ezginin notaları `muzik.py` içinde). Yazı tipi (Baloo 2) `font/` içinde, açık lisanslı.
 
 ## iPhone uygulaması
 
