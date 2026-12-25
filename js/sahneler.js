@@ -586,12 +586,21 @@ function yazilar(){
  const q=G.bilgi[0];if(q){const a=cl((3-q.o)*6)*cl(q.o*4);g.save();g.globalAlpha=a;const Y0=(G.ekran==='oyun'&&G.gor==='dukkan'?L.yw+2:SK+30)-(1-a)*20;g.font='800 21px "Baloo 2",sans-serif';const w=Math.min(W-24,g.measureText(q.m).width+44);boya(kutu(W/2-w/2,Y0-21,w,42,15),INK,{d:4,w:2.2});sigdir(q.m,W/2,Y0,21,w-24,'#faf8f1');g.restore()}
 }
 const CIZ={ahir,sagim,kazan,tezgah,dukkan};
-function ciz(){
- g=g0;olc=1;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle=G.ekran==='aksam'?'#243b50':MAVI;g.fillRect(0,0,innerWidth,innerHeight);
- g.translate(ox,oy);g.scale(S,S);g.save();g.beginPath();g.rect(0,oy?0:-40,W,H+(oy?0:80));g.clip();
+// Menü açıkken arkadaki sahne bir kez çizilir, sonra resmi kullanılır. Menüde bir şeye basılınca yenilenir.
+let donuk=null;
+function sahneCiz(){
  if(G.ekran==='yukleme'){g.fillStyle=MAVI;g.fillRect(0,0,W,H);Y(AD,W/2,H/2,70,'#faf8f1')}
  else if(G.ekran==='giris')giris();else if(G.ekran==='aksam'){aksam();ustKatman()}
  else{g.save();if(!az&&G.kayma)g.translate((G.yon||1)*G.kayma**2*46,0);CIZ[G.gor]();g.restore();ustKatman();ust();alt();eldeki();yazilar()}
+}
+function ciz(){
+ g=g0;olc=1;if(!G.panel)donuk=null;
+ // Akşam kartları belirirken ve bir iki kare boyunca sahne canlı çizilir
+ const hazir=donuk&&donuk.say>2&&donuk.c.width===cv.width&&donuk.c.height===cv.height;
+ g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle=G.ekran==='aksam'?'#243b50':MAVI;g.fillRect(0,0,innerWidth,innerHeight);
+ g.translate(ox,oy);g.scale(S,S);g.save();g.beginPath();g.rect(0,oy?0:-40,W,H+(oy?0:80));g.clip();
+ if(hazir){g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(donuk.c,0,0);g.restore()}
+ else{sahneCiz();if(G.panel){donuk=donuk||{say:0,c:document.createElement('canvas')};if(++donuk.say>2&&!G.kayma){donuk.c.width=cv.width;donuk.c.height=cv.height;donuk.c.getContext('2d').drawImage(cv,0,0)}else if(donuk.say>2)donuk.say=1}}
  if(G.panel)panelCiz();kutlaCiz();
  g.restore();
 }

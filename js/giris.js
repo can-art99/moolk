@@ -48,6 +48,7 @@ function bas(p,id){
  const n={id,bx:p.x,by:p.y,x:p.x,y:p.y,ne:null};({ahir:ahirBas,kazan:kazanBas,tezgah:tezgahBas,dukkan:dukkanBas})[G.gor](p,n);if(n.ne)d=n;
 }
 function panelIs(k){
+ donuk=null;
  if(k==='devam'||k==='hayir'||k==='tamam'){G.panel=G.onceki;G.onceki=null}
  else if(k==='ayar'||k==='basari'){G.onceki=G.panel;G.panel=k;if(k==='basari')G.sayfa=Math.max(0,BASARI.findIndex(q=>G.s.bas[q.id]&&!G.s.odul[q.id]))/7|0}
  else if(k==='once'||k==='sonra')G.sayfa=cl(G.sayfa+(k==='sonra'?1:-1),0,basSayfa()-1);
