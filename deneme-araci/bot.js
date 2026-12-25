@@ -11,8 +11,8 @@ exports.oyna=(o,kac,ops={})=>{
  function sagKazan(){ // kazana süt taşı, kaynatmayı yönet
   const s=G.s,k=s.kazan;
   if(k.sut>0&&!k.hazir&&k.isi>=1&&k.kopuk>.35){git('kazan');o.sur([[190,L.agizY+6],[400,L.agizY+6],[190,L.agizY+6],[400,L.agizY+6]],.8);return 1}
-  if(k.hazir&&k.sut>0&&k.kaymak&&s.raf.kaymak.length<4){git('kazan');const y=L.agizY+6;o.sur([[150,y],[440,y],[150,y],[440,y]],.9);return 1}
-  if(k.hazir&&k.sut>0&&s.kasa<8){git('kazan');o.sur([[60,ev('AL')-50],[380,ev('AL')-50]],.5);dur(.6);return 1}
+  if(k.hazir&&k.sut>0&&k.kaymak&&s.raf.kaymak.length<ev("rafMax('kaymak')")){git('kazan');const y=L.agizY+6;o.sur([[150,y],[440,y],[150,y],[440,y]],.9);return 1}
+  if(k.hazir&&k.sut>0&&s.kasa<ev('kasaMax()')){git('kazan');o.sur([[60,ev('AL')-50],[380,ev('AL')-50]],.5);dur(.6);return 1}
   if(s.gugum.length&&!k.hazir&&k.sut+Math.round(s.gugum[0]*4)<=8&&k.isi<.9){git('kazan');o.sur([[L.gug[0][0],L.gug[0][1]-60],[250,L.agizY]],.4);return 1}
   if(s.gugum.length<2){const i=s.inek.findIndex((q,j)=>q.dol>=1&&s.kacak?.i!==j);if(i>=0){git('ahir');o.sur([[L.gx,L.by(i)-50],[sek(1)[0],L.by(i)+100],[sek(1)[0],ev('AL')+10]],.4);return 1}
    const j=s.inek.findIndex((q,j)=>q.kal>.1&&q.dol<1&&s.kacak?.i!==j);if(j>=0&&!ops.tembel&&s.gugum.length<1&&s.kasa<6){git('ahir');o.tik(L.ix+40,L.by(j)-70);dur(.2);let n=0;while(G.gor==='sagim'&&s.inek[j].dol<1&&s.inek[j].kal>.001&&n<30&&!(k.kopuk>.7)){const x=n%2?400:190;o.sur([[x,L.ty],[x,L.ty+110]],.22);n++}
@@ -26,7 +26,7 @@ exports.oyna=(o,kac,ops={})=>{
   if(!ne||s.kasa<(ne==='sut'?1:ne==='comlek'?2:ne==='legen'?4:3)&&!s.tez)return 0;git('tezgah');
   if(ne==='sut'){let n=Math.min(4,s.kasa,8-s.raf.sut.length);while(n-->0){tezgahaKoy();dur(.1)}if(s.tez){const k=kapC(0),q=ev(`tahtaSise(0,${s.tez.sise.length})`);o.sur([k,[q[0]-20,q[1]-90],[570,q[1]-90]],.7);o.tik(L.bitti[0]+60,L.bitti[1]+20);dur(.3)}return 1}
   if(!s.tez)o.sur([kapC({comlek:1,kalip:2,legen:6}[ne]),[L.vx,L.vy-30]],.3);
-  const need={comlek:2,kalip:3,legen:4}[ne];while(s.tez&&s.tez.sut<need&&s.kasa)tezgahaKoy();if(!s.tez||s.tez.sut<need)return 0;
+  const need={comlek:2,kalip:3,legen:4}[ne];while(G.ekran==='oyun'&&s.tez&&s.tez.sut<need&&s.kasa)tezgahaKoy();if(!s.tez||s.tez.sut<need)return 0;
   const v=[L.vx,L.vy-52*L.vs];o.sur([kapC(ne==='comlek'?3:4),v],.4);if(ne!=='comlek')o.sur([kapC(5),v,[v[0]+40,v[1]],[v[0]-40,v[1]]],.6);
   let n=0;while(s.tez&&s.tez.karis<(ne==='legen'?1:.7)&&n++<14)o.sur([v,[v[0]+60,v[1]],[v[0]-60,v[1]],[v[0]+60,v[1]]],.6);o.tik(L.bitti[0]+60,L.bitti[1]+20);dur(.4);return 1}
  function sat(){
@@ -48,6 +48,8 @@ exports.oyna=(o,kac,ops={})=>{
  while(G.s.gun<gun0+kac&&G.sn-bas<kac*600){
   if(G.ekran==='aksam'){dur(1.2);ev('ciz()');const r=JSON.parse(JSON.stringify(G.s.ozet));rapor.push({gun:G.s.gun,para:G.s.para,sn:Math.round(G.sn-gunBas),...r,yok:say.yok||0,olay:say.sonOlay||''});say.yok=0;ops.aksam?.(o,G.s.gun);
    if(!ops.cimri)for(let n=0;n<3;n++){const k=(L.kart||[]).find(([k,q])=>ev('satinAlinir')(q)&&G.s.para>=q.bedel);if(k){o.tik(k[0][0]+100,k[0][1]+60);dur(.3);ev('ciz()')}}
+   if(!ops.cimri){for(let n=0;n<4;n++){const q=ev('YUK').filter(q=>ev('yukAcik')(q)&&G.s.para>=ev('yukBedel')(q)+(ops.birik||0)).sort((a,b)=>ev('yukBedel')(a)-ev('yukBedel')(b))[0];if(!q||ev('LISTE').some(z=>ev('satinAlinir')(z)))break;ev('yukselt')(q)}for(const q of ev('BASARI'))ev('odulAl')(q);ev('ciz()')}
+   rapor.at(-1).yuk=Object.values(G.s.yuk).reduce((a,b)=>a+b,0);rapor.at(-1).bas=Object.keys(G.s.bas).length;
    o.tik(L.sabah[0]+100,L.sabah[1]+40);dur(.6);gunBas=G.sn;continue}
   if(G.panel==='olay'){dur(.8);const t=ev('panelDugme()').tamam;o.tik(t[0]+60,t[1]+30);say['olay_'+G.s.olay]=(say['olay_'+G.s.olay]||0)+1;continue}
   if(G.s.kacak){git('ahir');let n=0;while(G.s.kacak&&n++<12){o.tik(200,L.by(G.s.kacak.i)-90);dur(.15)}continue}

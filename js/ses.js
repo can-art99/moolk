@@ -1,5 +1,15 @@
 /* ============ SES ============
    Bütün sesler Möölk'e özel, ses/ klasöründe. Kaynakları ses/KAYNAK.txt içinde. Yalnız kazanın buharı kodla üretilir. */
+/* Titreşim: her işin sesiyle birlikte gelir, ses kapalıyken de çalışır. iPhone'da uygulamanın dokunuş motoru,
+   Android tarayıcısında navigator.vibrate kullanılır. */
+const TITRE={tikla:'secim',fis:'hafif',fisd:'hafif',gugum:'orta',sise:'hafif',kapak:'orta',comlek:'orta',tahta:'orta',kasa:'orta',dok:'hafif',doldur:'hafif',maya:'hafif',yay:'hafif',kes:'sert',para:'hafif',kapi:'hafif',kepenk:'sert',motor:'orta',
+ tas:'uyari',olmadi:'hata',hazir:'tamam',bahsis:'tamam',hediye:'tamam',gunsonu:'tamam',dugun:'tamam'};
+const Titret={son:-1,buyuk:-1,sn:{hafif:8,secim:6,orta:14,sert:24,tamam:[12,50,18],uyari:[20,60,20],hata:[16,40,16]},
+ kopru:()=>window.webkit?.messageHandlers?.titret,
+ var(){return !!this.kopru()||typeof navigator!=='undefined'&&!!navigator.vibrate&&window.matchMedia?.('(pointer:coarse)')?.matches},
+ ses(k,gec){const t=TITRE[k];if(t&&!gec)this.ver(t)},
+ // Aynı anda gelen küçükler büyüğün arkasında kalır, motor boğulmaz.
+ ver(t){if(!G.ayar.titre)return;const n=Date.now(),b=Array.isArray(this.sn[t]);if(b?n-this.buyuk<180:n-this.son<70||n-this.buyuk<120)return;if(b)this.buyuk=n;this.son=n;try{const p=this.kopru();if(p)p.postMessage(t);else if(this.var())navigator.vibrate(this.sn[t])}catch(h){}}};
 const Ses={ac:null,acik:true,buf:{},son:{},hal:{},kat:null,
  // Ses açılamasa da oyun ve dokunma devam etmeli.
  devreDisi(h){const e=this.ac;this.ac=null;this.m=null;this.kat=null;this.acik=false;try{e?.close?.()?.catch(()=>{})}catch(_){}console.warn('Ses devre dışı kaldı',h)},
@@ -20,7 +30,7 @@ const Ses={ac:null,acik:true,buf:{},son:{},hal:{},kat:null,
  },
  dongu(k,b){const s=this.ac.createBufferSource();s.buffer=b;s.loop=true;s.loopStart=.1;s.loopEnd=.1+SES_DONGU[k];s.connect(this.kat[k]);s.start(0,.1)},
  buharSesi(v){if(this.buhar)try{this.buhar.gain.setTargetAtTime(v*SES_DUZEY.buhar,this.ac.currentTime,.3)}catch(_){}},
- cal(k,ara=0,hiz=1,gec=0){if(!this.ac||!this.acik||!G.ayar.ses)return;try{const t=this.ac.currentTime;if(ara&&t-(this.son[k]??-9)<ara)return;this.son[k]=t;this.efekt(k,hiz,gec)}catch(h){this.devreDisi(h)}},
+ cal(k,ara=0,hiz=1,gec=0){Titret.ses(k,gec);if(!this.ac||!this.acik||!G.ayar.ses)return;try{const t=this.ac.currentTime;if(ara&&t-(this.son[k]??-9)<ara)return;this.son[k]=t;this.efekt(k,hiz,gec)}catch(h){this.devreDisi(h)}},
  // hiz: 1 dosyadaki gibi, büyüdükçe tiz. gec: saniye sonra
  efekt(k,hiz=1,gec=0){
   const n=SES_HAL[k];let i='';if(n){i=1+Math.floor(Math.random()*n);if(n>1&&i===this.hal[k])i=i%n+1;this.hal[k]=i}

@@ -16,7 +16,7 @@ function cek(i,x,y){
  // Sırayla çekmek tam verir, hep aynı memeyi çekmek yarım.
  const v=Math.min((SAG.son===i?.5:1)/AYAR.gugum.cekis,q.kal,1-q.dol);SAG.son=i;SAG.akis[i]=.34;q.dol+=v;q.kal-=v;Ses.cal(q.dol>.5?'fisd':'fis',0,.94+q.dol*.16);
  const D=AL-1142;damla(i?336:258,D+936,4,'#faf8f1',.6);
- if(q.dol>=.999){q.dol=1;ogren('sagim');Ses.cal('hazir');damla(296,D+930,16);if(Math.random()<.6)Ses.moo(q.ir,0,.25)}
+ if(q.dol>=.999){q.dol=1;ogren('sagim');say('sag');Ses.cal('hazir');damla(296,D+930,16);if(Math.random()<.6)Ses.moo(q.ir,0,.25)}
 }
 function sagimBas(p,id){
  if(icinde(p,...L.kendi)){Ses.cal('tikla');git('ahir');return}
@@ -32,10 +32,13 @@ function bas(p,id){
  if(G.ekran==='giris'){const b=girisDugme();
   if(icinde(p,...b.ana)){Ses.cal('tikla');G.var?basla():bastan();Ses.moo('',0,.12)}
   else if(icinde(p,...b.test)){Ses.cal('tikla');testGunu();Ses.moo('',0,.12)}
-  else if(b.bastan&&icinde(p,...b.bastan)){Ses.cal('tikla');G.panel='sor'}return}
+  else if(b.bastan&&icinde(p,...b.bastan)){Ses.cal('tikla');G.panel='sor'}
+  else for(const k of['ayar','basari'])if(icinde(p,...b[k])){Ses.cal('tikla');panelIs(k)}return}
  if(G.ekran==='aksam'){
   if(G.sn-(G.aksamSn||0)<.7)return;
   for(const[k,q]of L.kart||[])if(icinde(p,...k)){if(satinAl(q)){yaz(q.ad+' senin!',k[0]+k[2]/2,k[1]+k[3]/2,'#f0e3c2');damla(k[0]+k[2]/2,k[1]+k[3]/2,16,'#f0e3c2')}return}
+  if(L.defter&&icinde(p,...L.defter)){Ses.cal('tikla');panelIs('basari');return}
+  if(L.yukB&&icinde(p,...L.yukB)){Ses.cal('tikla');G.panel='yukselt';return}
   if(L.sabah&&icinde(p,...L.sabah))yeniGun();return}
  if(G.ekran!=='oyun')return;
  if(icinde(p,...L.mola)){Ses.cal('tikla');G.panel='mola';d=null;sakla();return}
@@ -45,8 +48,12 @@ function bas(p,id){
  const n={id,bx:p.x,by:p.y,x:p.x,y:p.y,ne:null};({ahir:ahirBas,kazan:kazanBas,tezgah:tezgahBas,dukkan:dukkanBas})[G.gor](p,n);if(n.ne)d=n;
 }
 function panelIs(k){
- if(k==='devam'||k==='hayir'||k==='tamam')G.panel=null;
- else if(k==='ses'||k==='muzik'){G.ayar[k]=G.ayar[k]?0:1;kayitla();Ses.duzey()}
+ if(k==='devam'||k==='hayir'||k==='tamam'){G.panel=G.onceki;G.onceki=null}
+ else if(k==='ayar'||k==='basari'){G.onceki=G.panel;G.panel=k;if(k==='basari')G.sayfa=Math.max(0,BASARI.findIndex(q=>G.s.bas[q.id]&&!G.s.odul[q.id]))/7|0}
+ else if(k==='once'||k==='sonra')G.sayfa=cl(G.sayfa+(k==='sonra'?1:-1),0,basSayfa()-1);
+ else if(k.startsWith('a_')){const q=k.slice(2);if(q==='titre'&&!Titret.var())return;G.ayar[q]=G.ayar[q]?0:1;kayitla();Ses.duzey();if(q==='titre')Titret.ver('tamam')}
+ else if(k.startsWith('y_')){const q=YUK.find(z=>z.id===k.slice(2));if(yukselt(q))G.parla={id:q.id,sn:G.sn}}
+ else if(k.startsWith('b_')){const q=BASARI.find(z=>z.id===k.slice(2));if(odulAl(q))G.parla={id:q.id,sn:G.sn}}
  else if(k==='cik'){if(G.test)testtenCik();else{sakla();G.ekran='giris';G.panel=null}Ses.buharSesi(0)}
  else if(k==='evet')bastan();
 }

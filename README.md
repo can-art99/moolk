@@ -26,6 +26,12 @@ Ahır → kazan → tezgâh (yoğurt aynı gün, peynir ertesi gün) → sabah d
 | `js/motor.js` | Fırça, kontur ve doku |
 | `js/baslat.js` | Boyutlandırma ve oyun döngüsü |
 
+## Yükseltmeler, başarımlar, ayarlar
+
+- **Yükseltmeler:** `ayarlar.js` içindeki `YUK` listesi. Kademe değerleri `deg`, oyunda `yukD('kazan')` gibi okunur. Vitrinin aldığı miktarlar `RAF` içinde.
+- **Başarımlar:** `BASARI` listesi. Sayaçlar `G.s.say`, `say('must')` ile artar. Kazanılanlar `G.s.bas`, alınan ödüller `G.s.odul`.
+- **Titreşim:** `ses.js` içindeki `TITRE` hangi işin nasıl titreyeceğini söyler. iPhone'da `titret` kanalıyla uygulamaya gider.
+
 ## Ürünler ve olaylar
 
 - **Kaymak:** kaynayan sütün üstünden kepçeyle toplanır (dört şişeden bir tabak). **Tereyağı:** iki tabak kaymak yayıkta dövülür, oyma kalıba basılır. **Kaşar:** sıcak leğende yoğrulur, iki gün bekler.

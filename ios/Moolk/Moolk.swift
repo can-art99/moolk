@@ -52,6 +52,8 @@ struct OyunGorunumu: UIViewRepresentable {
         // Oyunun sesi dokunuş beklemeden açılabilsin.
         ayar.mediaTypesRequiringUserActionForPlayback = []
         ayar.allowsInlineMediaPlayback = true
+        // Oyunun titreşimleri: js/ses.js içindeki Titret bu kanala türünü yazar.
+        ayar.userContentController.add(context.coordinator, name: "titret")
         #if DEBUG
         ayar.userContentController.addUserScript(WKUserScript(
             source: "window.hataListesi=[];addEventListener('error',e=>hataListesi.push(String(e.message)));addEventListener('unhandledrejection',e=>hataListesi.push(String(e.reason)));{const w=console.warn;console.warn=(...a)=>{hataListesi.push(a.join(' '));w(...a)}}",
@@ -72,8 +74,27 @@ struct OyunGorunumu: UIViewRepresentable {
 
     func updateUIView(_ web: WKWebView, context: Context) {}
 
-    final class Koordinator: NSObject, WKNavigationDelegate {
+    final class Koordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler {
         weak var web: WKWebView?
+        private let hafif = UIImpactFeedbackGenerator(style: .soft)
+        private let orta = UIImpactFeedbackGenerator(style: .medium)
+        private let sert = UIImpactFeedbackGenerator(style: .rigid)
+        private let secim = UISelectionFeedbackGenerator()
+        private let bildirim = UINotificationFeedbackGenerator()
+
+        func userContentController(_ denetci: WKUserContentController, didReceive mesaj: WKScriptMessage) {
+            guard mesaj.name == "titret", let tur = mesaj.body as? String else { return }
+            switch tur {
+            case "hafif": hafif.impactOccurred(intensity: 0.7); hafif.prepare()
+            case "orta": orta.impactOccurred(intensity: 0.8); orta.prepare()
+            case "sert": sert.impactOccurred(); sert.prepare()
+            case "secim": secim.selectionChanged(); secim.prepare()
+            case "tamam": bildirim.notificationOccurred(.success)
+            case "uyari": bildirim.notificationOccurred(.warning)
+            case "hata": bildirim.notificationOccurred(.error)
+            default: break
+            }
+        }
 
         override init() {
             super.init()
@@ -118,11 +139,12 @@ struct OyunGorunumu: UIViewRepresentable {
                  else if(sahne==='tezgah'){s.kasa=6;s.yuva[0]={u:'yogurt',k:1,dolu:1,t:.5,gun:8};s.tez={kap:null,sut:0,maya:0,tuz:0,karis:0,sise:[1,1,0,0]};G.gor='tezgah'}
                  else if(sahne==='dagitim')G.gor='dukkan'
                  else if(sahne==='satis'){Object.assign(s.raf,{sut:[1,1,1,1,1],yogurt:[1,1,1],peynir:[{kg:2,k:1},{kg:2,k:1}],ayran:[1,1]});dukkanAc();G.gor='dukkan';gelsin();gelsin()}
+                 else if(['ayar','yukselt','basari'].includes(sahne)){if(sahne==='yukselt'){yukselt(YUK[0]);yukselt(YUK[2])}G.panel=sahne;for(const t of['hafif','orta','sert','secim','tamam','uyari','hata']){Titret.son=Titret.buyuk=-999;Titret.ver(t)}}
                  else if(sahne==='aksam'){Object.assign(s.ozet,{must:14,kazanc:640,bahsis:58,dagitim:210});gunuKapat()}
                 }else{G.var=true;sakla()}
                 let kare=0;const t0=performance.now();await new Promise(r=>{const f=()=>{kare++;performance.now()-t0<3000?requestAnimationFrame(f):r()};f()});
                 const p=g0.getImageData(cv.width/2,cv.height/2,1,1).data;
-                return JSON.stringify({sahne,ekran:G.ekran,gor:G.gor,en:innerWidth,boy:innerHeight,dpr:devicePixelRatio,H,pay:getComputedStyle(document.getElementById('guvenli')).padding,kareSn:Math.round(kare/3),
+                return JSON.stringify({titret:Titret.var(),sahne,ekran:G.ekran,gor:G.gor,en:innerWidth,boy:innerHeight,dpr:devicePixelRatio,H,pay:getComputedStyle(document.getElementById('guvenli')).padding,kareSn:Math.round(kare/3),
                  yaziTipi:document.fonts.check('800 30px "Baloo 2"'),yazi,ses:{ac:Ses.ac?.state||'yok',acik:Ses.acik,yuklenen:Object.keys(Ses.buf).length,toplam:Object.keys(SES_DOSYA).length},
                  piksel:[...p],kayit:(localStorage.getItem(KAYIT)||'').length,oncekiAcilis:once,hatalar:window.hataListesi});
                 """

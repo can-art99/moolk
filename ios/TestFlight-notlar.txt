@@ -1,21 +1,21 @@
-Bu sürümde: üç yeni ürün, köylüler, günlük olaylar ve oyunun kendi sesleri.
+Bu sürümde: yükseltmeler, başarımlar, titreşim ve ayarlar.
 
-Yeni ürünler
-• Kaymak: süt kaynayınca kepçeyi üstünde gezdir, tabağa toplansın.
-• Tereyağı: iki tabak kaymağı yayıkta döv, sonra kalıba bas.
-• Kaşar: hamuru sıcak leğende yoğur, iki gün beklet, kiloyla sat.
-• Vitrin yedi ürüne göre bölündü, peynir gibi kaşar ve tereyağı da kesilip tartılıyor.
+Yükseltmeler
+• Akşam ekranında "Yükselt" düğmesi var. Sekiz yükseltme, ikişer kademe: sağım makinesi, geniş vitrin, büyük kazan, gölgelik, sıcak dolap, bol yem, rahat yayık, süslü araba.
+• 3. günün akşamından başlayarak sırayla açılıyorlar.
 
-Köy
-• Muhtar, öğretmen, çocuk, değirmenci, yazmalı teyze ve davulcu dükkâna geliyor. Herkesin sevdiği ürün başka.
-• 4. günden sonra bazı sabahlar olay var: pazar, yağmur, düğün ve kaçan inek.
+Başarımlar
+• 21 başarım, her birinin para ödülü var. Ödülü kurdeleli defterden alıyorsun: girişte, Mola'da ve akşam ekranında.
 
-Sesler
-• Sağım, şişe, kazan, yayık ve inek sesleri Möölk'e özel. Köy ezgisi yeni.
+Titreşim ve ayarlar
+• Sağarken, kapak takarken, keserken, para gelirken telefon hafifçe titriyor.
+• Ses, müzik ve titreşim ayrı ayrı açılıp kapanıyor: girişteki çark ya da Mola > Ayarlar.
+
+Önceki sürümden
+• Kaymak, tereyağı, kaşar, köylü müşteriler, günlük olaylar ve oyunun kendi sesleri.
 
 Lütfen dene
-• Girişteki "Deneme: 10. gün" her şeyi açık gösterir. Her yeni günde sıradaki olay gelir, kendi oyununa dokunmaz.
-• Kaymak toplamak, tereyağı dövmek ve kaşar yoğurmak rahat mı, uzun mu sürüyor?
-• Vitrinde yedi ürün yan yana kolay seçiliyor mu?
-• Hangi ses fazla yüksek ya da rahatsız edici?
+• Girişteki "Deneme: 10. gün" 9.500 ₺ ile başlar, günü bitirince yükseltmeleri hemen alabilirsin.
+• Titreşim fazla mı, az mı? Hangi işte rahatsız ediyor?
+• Yükseltmelerin farkı hissediliyor mu, fiyatlar uygun mu?
 • Eski oyunun kaldığı yerden sürüyor mu?

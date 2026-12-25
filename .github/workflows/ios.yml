@@ -50,7 +50,7 @@ jobs:
           xcrun simctl install "$id" "$RUNNER_TEMP/sim/Build/Products/Debug-iphonesimulator/Moolk.app"
           mkdir -p ekran
           # Giriş iki kez açılır: ikincisi kaydın durduğunu gösterir
-          for s in giris giris olay ahir sagim kazan tezgah dagitim satis aksam; do
+          for s in giris giris olay ayar yukselt basari ahir sagim kazan tezgah dagitim satis aksam; do
             cikti="$RUNNER_TEMP/$s.txt"; rm -f "$cikti"
             SIMCTL_CHILD_SAHNE="$s" xcrun simctl launch --terminate-running-process --stdout="$cikti" "$id" "$BUNDLE_ID"
             for _ in $(seq 1 24); do grep -q DENEME "$cikti" 2>/dev/null && break; sleep 3; done
@@ -63,7 +63,7 @@ jobs:
             echo "RESIM $s $(base64 -i "$RUNNER_TEMP/$s.jpg" | tr -d '\n')"
           done
           grep -q '"oncekiAcilis":"1"' "$RUNNER_TEMP/giris.txt"
-          ! grep -L '"hatalar":\[\]' "$RUNNER_TEMP"/{giris,olay,ahir,sagim,kazan,tezgah,dagitim,satis,aksam}.txt | grep .
+          ! grep -L '"hatalar":\[\]' "$RUNNER_TEMP"/{giris,olay,ayar,yukselt,basari,ahir,sagim,kazan,tezgah,dagitim,satis,aksam}.txt | grep .
       - uses: actions/upload-artifact@v4
         if: always()
         with:
