@@ -90,7 +90,7 @@ function tezgahBas(p,n){
 function tezBitir(){
  const t=G.s.tez,yer_=t&&!t.kap?t.sise.map((q,i)=>q?tahtaSise(i,t.sise.length):null).filter(Boolean):0,r=bitti();if(!r)return;
  if(r.ne==='sut'){ogren('kapak');yer_.slice(0,r.n).forEach(([x,y,k],i)=>ucur(x,y,sekmeX('dukkan'),AL+40,(a,b,q)=>siseP(a,b,k*lerp(1,.4,q)),{sure:.42,gec:i*.06}));bildir(r.n>1?'Şişeler dükkân rafında':'Şişe dükkân rafında')}
- else{ogren({yogurt:'comlek',peynir:'kalip',kasar:'legen'}[r.ne]);const x=L.yx[r.i];ucur(L.vx,L.vy,x,L.rafY,(a,b,q)=>yuvaUrun(r.ne,a,b,q),{sure:.4});
+ else{ogren({yogurt:'comlek',peynir:'kalip',kasar:'legen'}[r.ne]);const x=yuvaX(r.i);if(r.es>=0)ucur(L.vx,L.vy,yuvaX(r.es),L.rafY,(a,b,q)=>yuvaUrun(r.ne,a,b,q),{sure:.5,gec:.12});ucur(L.vx,L.vy,x,L.rafY,(a,b,q)=>yuvaUrun(r.ne,a,b,q),{sure:.4});
   bildir(r.dolu<1?'Kap tam dolmamıştı, küçük oldu':r.k>.9?({yogurt:'Kıvamında! Bugün tutar',peynir:'Kıvamında! Yarına hazır',kasar:'Kıvamında! İki güne hazır'})[r.ne]:r.tuz>1.5?'Oldu ama tuzu fazla kaçtı':r.ne!=='yogurt'&&r.tuz<.35?'Oldu ama tuzu az':'Oldu, biraz daha karıştırsan daha iyiydi')}
 }
 function kapKoyAnim(ad){if(kapKoy(ad))damla(L.vx,L.vy-10,6,'#faf8f1')}
@@ -108,6 +108,7 @@ function dukkanBas(p,n){
  else for(const m of s.must)if(m.soh!==undefined&&!m.sohB&&!m.cik&&m.gir>=1){const k=sohK(m);if(icinde(p,k[0]-6,k[1]-10,k[2]+12,k[3]+16)){sohbetAc(m);return}}
  if(s.ozelS&&icinde(p,...L.sepet)){Ses.cal('tikla');panelIs('ozel');return}
  for(const m of s.must)if(m.yokK&&yokMu(m)&&icinde(p,m.yokK[0]-8,m.yokK[1]-8,m.yokK[2]+16,m.yokK[3]+16)){yokDe(m);return}
+ for(const m of s.must)if(!m.cik&&m.gir>=1&&m.balon&&icinde(p,...m.balon)){siparisTut(m);return}
  if(kesVar()&&yayVar())for(const i of[0,1])if(icinde(p,...L.mod[i])){G.mod=i?'yayik':'kes';Ses.cal('tikla');return}
  const u=rafTut(p);if(u){n.ne='raf';n.u=u;return}
  if(G.mod==='kes'&&kesVar()){
@@ -168,6 +169,16 @@ function birak(p,id,iptal){
  else if(k.ne==='su'||k.ne==='tuzA'){if(tik||icinde(p,...L.kt)){const n=k.ne==='su'?'su':'tuz';if(yayigaKoy(n))damla(L.yayik[0],L.yayik[1]-68*L.yayik[2],8,n==='su'?'#93b1c2':'#faf8f1')}}
  else if(k.ne==='kalipBas'&&tik){if(kalipBas(.36))kalipCikti()}
  else if(k.ne==='bicak'&&tik)bildir('Bıçağı çizgide tut, aşağı çek');
+}
+// Balona dokununca listedeki sıradaki ürün verilir. Kesilecek ya da yapılacak bir şeyse doğru yeri açar.
+function siparisTut(m){
+ const s=G.s,ac=u=>{if(ikiRaf())G.rafS=RAFLAR[1].includes(u)?1:0},t=s.terazi,l=m.s.filter(q=>!q.ok);if(!l.length)return;
+ const q=l.find(q=>KG[q.u]?t?.u===q.u&&t.kg/q.kg>.87:s.raf[q.u].length);
+ if(q){ac(q.u);const n=s.raf[q.u].length,y=KG[q.u]?[L.tx,L.kefe[1]]:rafYer(q.u,Math.max(0,n-1),n)||[W/2,L.ry];if(ver(m,q.u)){ogren('ver');ucur(y[0],y[1],MX(m),L.yw-40,(a,b,t)=>{g.save();g.globalAlpha=cl((1-t)*3);urunP(q.u,a,b,.95);g.restore()})}return}
+ const k=l.find(q=>KG[q.u]&&s.raf[q.u].length);
+ if(k){ac(k.u);G.mod='kes';if(t&&t.u!==k.u){bildir('Önce terazideki parçayı ver');return}G.blok=k.u;Ses.cal('tikla');bildir((k.kg===.5?'Yarım':'Bir')+' kilo '+ad2(k.u)+' kes, sonra balona dokun');return}
+ const u=l[0].u;if(u==='ayran'&&yayVar()){ac('yogurt');G.mod='yayik';Ses.cal('tikla');bildir('Ayranı yayıkta yap');return}
+ Ses.cal('tikla');bildir(buyut(ad2(u))+' vitrinde kalmadı');
 }
 function rafBirak(k,p,tik){
  const s=G.s,u=k.u;

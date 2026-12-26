@@ -23,7 +23,7 @@ exports.oyna=(o,kac,ops={})=>{
  function uret(){
   const s=G.s;if(s.kasa<1&&!s.tez)return 0;const h=s.sahip;
   const yog=s.raf.yogurt.length+s.yuva.filter(q=>q?.u==='yogurt').length,pey=s.raf.peynir.length+s.yuva.filter(q=>q?.u==='peynir').length,bos=s.yuva.includes(null);
-  let ne=null;if(s.tez?.kap)ne=s.tez.kap;else if(s.raf.sut.length<2)ne='sut';else if(h.yogurt&&yog<4&&bos)ne='comlek';else if(h.kasar&&s.raf.kasar.length+s.yuva.filter(q=>q?.u==='kasar').length<3&&bos&&s.kasa>=4)ne='legen';else if(h.peynir&&pey<3&&bos)ne='kalip';else if(s.raf.sut.length<6)ne='sut';
+  let ne=null;if(s.tez?.kap)ne=s.tez.kap;else if(s.raf.sut.length<2)ne='sut';else if(h.yogurt&&yog<5&&bos)ne='comlek';else if(h.kasar&&s.raf.kasar.length+s.yuva.filter(q=>q?.u==='kasar').length<3&&bos&&s.kasa>=4)ne='legen';else if(h.peynir&&pey<3&&bos)ne='kalip';else if(s.raf.sut.length<6)ne='sut';
   if(!ne||s.kasa<(ne==='sut'?1:ne==='comlek'?2:ne==='legen'?4:3)&&!s.tez)return 0;git('tezgah');
   if(ne==='sut'){let n=Math.min(4,s.kasa,8-s.raf.sut.length);while(n-->0){tezgahaKoy();dur(.1)}if(s.tez){const k=kapC(0),q=ev(`tahtaSise(0,${s.tez.sise.length})`);o.sur([k,[q[0]-20,q[1]-90],[570,q[1]-90]],.7);o.tik(L.bitti[0]+60,L.bitti[1]+20);dur(.3)}return 1}
   if(!s.tez)o.sur([kapC({comlek:1,kalip:2,legen:6}[ne]),[L.vx,L.vy-30]],.3);

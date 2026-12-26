@@ -29,7 +29,7 @@ function potCalis(m){
  return u;
 }
 function firinAdim(dt){
- for(const q of G.s.mut.firin)if(q){const o=q.t;q.t=Math.min(2,q.t+dt/(q.t<1?AYAR.firin.pisme:AYAR.firin.yanma));if(o<1&&q.t>=1){Ses.cal('hazir');bildir('Sütlaç kızardı, fırından al')}if(o<1.6&&q.t>=1.6)bildir('Sütlaç yanıyor!');if(o<2&&q.t>=2)Ses.cal('tas')}
+ for(const q of G.s.mut.firin)if(q){const o=q.t;q.t=Math.min(2,q.t+dt/(q.t<1?AYAR.firin.pisme:AYAR.firin.yanma/tempo().yanma));if(o<1&&q.t>=1){Ses.cal('hazir');bildir('Sütlaç kızardı, fırından al')}if(o<1.6&&q.t>=1.6)bildir('Sütlaç yanıyor!');if(o<2&&q.t>=2)Ses.cal('tas')}
 }
 function firinAl(){
  const s=G.s,i=s.mut.firin.reduce((a,q,i)=>q&&(a<0||q.t>s.mut.firin[a].t)?i:a,-1),q=s.mut.firin[i];if(!q)return bildir('Fırın boş, sütlacı önce tencerede karıştır');

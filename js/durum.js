@@ -12,12 +12,12 @@ const yeniOyun=()=>({v:1,gun:1,para:AYAR.basPara,evre:'sabah',t:0,
  must:[],sonraki:2,gel:0,siparis:[],arabaGitti:0,ozet:yeniOzet(),ders:{},
  yuk:{},say:{},bas:{},odul:{}}); // yükseltme kademeleri, sayaçlar, kazanılan başarımlar, alınan ödüller
 const yeniOzet=()=>({sat:0,must:0,kac:0,kazanc:0,bahsis:0,dagitim:0,yem:0,tas:0,malz:0,ozel:0,ceza:0});
-const G=window.oyun={ekran:'yukleme',gor:'ahir',s:null,test:false,var:false,sn:0,panel:null,ayar:{ses:1,muzik:1,titre:1},onceki:null,sayfa:0,kutla:[],yazi:[],par:[],ucan:[],bilgi:[],mod:'kes',blok:'peynir',rafS:0,ahirS:0,kartS:0,sohbet:null,kayma:0,sis:[0,0,0,0]};
+const G=window.oyun={ekran:'yukleme',gor:'ahir',s:null,test:false,var:false,sn:0,panel:null,ayar:{ses:1,muzik:1,titre:1,tempo:1},onceki:null,sayfa:0,kutla:[],yazi:[],par:[],ucan:[],bilgi:[],mod:'kes',blok:'peynir',rafS:0,ahirS:0,kartS:0,sohbet:null,kayma:0,sis:[0,0,0,0]};
 G.s=yeniOyun();
 const sah=k=>!!G.s.sahip[k],oz=()=>G.s.ozet;
 /* ---- yükseltmeler ---- */
 const kademe=id=>G.s.yuk[id]||0,yukD=id=>{const q=YUK.find(z=>z.id===id);return q.deg[kademe(id)]};
-const rafMax=u=>RAF[u][kademe('raf')],kazanMax=()=>yukD('kazan'),kasaMax=()=>yukD('kazan'),gunluk=()=>yukD('yem');
+const rafMax=u=>RAF[u][kademe('raf')],kazanMax=()=>yukD('kazan'),kasaMax=()=>yukD('kazan')+4,yuvaMax=()=>yukD('tezgah'),tempo=()=>AYAR.tempo[G.ayar.tempo?'rahat':'hizli'],gunluk=()=>yukD('yem');
 const yukBedel=q=>q.bedel[kademe(q.id)],yukAcik=q=>kademe(q.id)<q.bedel.length&&G.s.gun>=q.gun&&(!q.once||sah(q.once));
 const yukVar=()=>YUK.some(q=>yukAcik(q)&&G.s.para>=yukBedel(q));
 function yukselt(q){
@@ -41,7 +41,7 @@ const malzeme=(u,kg)=>{oz().malz+=AYAR.malzeme[u]*(kg||1)};
 const kgVar=u=>G.s.raf[u].reduce((a,q)=>a+q.kg,0)+(G.s.terazi?.u===u?G.s.terazi.kg:0);
 const kesVar=()=>Object.keys(KG).some(sah),yayVar=()=>sah('ayran')||sah('tereyag');
 // Bugünün olayı ve etkisi
-const olayE=()=>AYAR.olay[G.s.olay]||{},satisSure=()=>AYAR.satis+(olayE().ek||0),kacakMi=i=>G.s.kacak?.i===i;
+const olayE=()=>AYAR.olay[G.s.olay]||{},satisSure=()=>(AYAR.satis+(olayE().ek||0)+yukD('tabela'))*tempo().sure,kacakMi=i=>G.s.kacak?.i===i;
 // Bugün daha işlenebilecek süt, şişe olarak
 const kalanSut=()=>{const s=G.s;return s.inek.reduce((a,i,j)=>a+(kacakMi(j)||cinsi(i.ir)?0:(i.kal+i.dol)*AYAR.gugum.sise),0)+s.gugum.reduce((a,b)=>a+b*AYAR.gugum.sise,0)+s.kazan.sut+s.kasa+(s.tez?s.tez.sut+s.tez.sise.length:0)};
 const sabahSure=()=>sah('araba')?AYAR.sabahAraba:AYAR.sabah;
@@ -71,10 +71,11 @@ function ekranAc(gor){Object.assign(G,{ekran:G.s.evre==='aksam'?'aksam':'oyun',g
 function testGunu(){
  sakla();const s=yeniOyun();G.test=true;
  Object.assign(s,{gun:16,para:16000,say:{sag:24,must:49,s_sut:96,s_yogurt:47,tam:18,ayran:27,kaymak:23,guler:2,tasmaz:4,yol:3,sutlac:28,dondurma:37,sohbet:13,ozel:2},sahip:Object.fromEntries(LISTE.map(q=>[q.id,1]))});
- s.inek=Object.keys(IR).map(ir=>({ir,dol:.6,kal:AYAR.gugum.gunluk-.6}));s.cins={keci:4,koyun:4};
- Object.assign(s.raf,{sut:[1,1],yogurt:[1,1],peynir:[{kg:2,k:1},{kg:2,k:1}],kasar:[{kg:2,k:1}],tereyag:[{kg:1,k:1}],kaymak:[1,1],lor:[1,1],tulum:[{kg:2,k:1}],sutlac:[1,1],dondurma:[1,1,1],salep:[1]});
+ s.inek=Object.keys(IR).map(ir=>({ir,dol:.6,kal:AYAR.gugum.gunluk-.6}));s.cins={keci:6,koyun:6};
+ s.yuk={sagim:1,raf:1,kazan:1,tezgah:1,sira:1,dolap:1,yem:1,yayik:1,cirak:1,ocak:1,araba:1};s.kasa=6;
+ Object.assign(s.raf,{sut:[1,1,1,1,1],yogurt:[1,1,1],peynir:[{kg:2,k:1},{kg:2,k:1}],kasar:[{kg:2,k:1},{kg:2,k:1}],tereyag:[{kg:1,k:1},{kg:1,k:1}],kaymak:[1,1,1],lor:[1,1,1],tulum:[{kg:2,k:1},{kg:2,k:1}],sutlac:[1,1,1],dondurma:[1,1,1],salep:[1,1]});
  G.s=s;for(const q of BASARI)if(basDeger(q)>=q.hedef)s.bas[q.id]=1;
- s.hava='sicak';s.gozde='dondurma';olayBasla('pazar');siparisKur();ekranAc('ahir');olayGoster();
+ s.hava='sicak';s.gozde='dondurma';siparisKur();ekranAc('ahir');olayGoster();
 }
 function testtenCik(){const q=oku(KAYIT);G.test=false;if(gecerli(q)){kayitAl(q);G.var=true}else{G.s=yeniOyun();G.var=false}G.ekran='giris';G.panel=null}
 
@@ -107,10 +108,10 @@ function kazanaDok(i){
 function kazanAdim(dt){
  const k=G.s.kazan;if(k.sut<=0||k.hazir)return;
  if(k.isi<1){k.isi=Math.min(1,k.isi+dt/AYAR.kazan.isinma);return}
- k.kay+=dt/AYAR.kazan.kaynama;k.kopuk+=dt/AYAR.kazan.kopuk;if(kademe('cirak')&&k.kopuk>.55){k.kopuk=.15;G.cirakSn=G.sn}
+ k.kay+=dt/AYAR.kazan.kaynama;k.kopuk+=dt/AYAR.kazan.kopuk*tempo().kopuk;if(kademe('cirak')&&k.kopuk>.55){k.kopuk=.15;G.cirakSn=G.sn}
  if(k.kopuk>=1){
   k.sut--;k.kopuk=.3;oz().tas++;G.tasma=1;Ses.cal('tas');bildir(k.sut?'Süt taştı, bir şişelik gitti':'Süt taştı');
-  if(!k.sut)Object.assign(k,{isi:0,kay:0,kopuk:0,hazir:0});
+  if(!k.sut)Object.assign(k,{isi:0,kay:0,kopuk:0,hazir:0,manda:0});
  }
  if(k.kay>=1&&k.sut>0){k.hazir=1;k.kopuk=0;k.topla=0;k.kaymak=sah('kaymak')?Math.round((k.sut+(k.manda||0))/AYAR.kaymak.sise):0;Ses.cal('hazir');if(G.gor!=='kazan')bildir(k.kaymak?'Süt kaynadı, kaymağı topla':'Süt kaynadı, şişelere doldur')}
 }
@@ -118,8 +119,14 @@ function kazanAdim(dt){
 let cirakSn=0;
 function cirakAdim(dt){
  if(kademe('cirak')<2||(cirakSn+=dt)<1.4)return;cirakSn=0;const s=G.s,k=s.kazan;
- if(k.hazir&&k.sut>0&&!k.kaymak&&s.kasa<kasaMax()){k.sut--;s.kasa++;G.cirakSn=G.sn;if(G.gor==='kazan')Ses.cal('doldur',.5);if(k.sut<=0)Object.assign(k,{sut:0,isi:0,kay:0,kopuk:0,hazir:0,kaymak:0,topla:0,manda:0});return}
- if(s.kasa>4&&s.raf.sut.length<Math.min(6,rafMax('sut'))){s.kasa--;s.raf.sut.push(1);if(G.gor==='dukkan')Ses.cal('sise',.5)}
+ // kaymağı oyuncuya bırakır. oyuncu başka yerdeyse kendisi toplar, vitrin doluysa beklemez
+ if(k.hazir&&k.kaymak&&G.gor!=='kazan'){if(s.raf.kaymak.length<rafMax('kaymak')){s.raf.kaymak.push(1);say('kaymak')}k.kaymak--;k.topla=0;G.cirakSn=G.sn;return}
+ if(kademe('cirak')>2&&!(k.hazir&&k.sut)){
+  if(s.gugum.length&&!k.isi&&k.sut+Math.round(s.gugum[0]*AYAR.gugum.sise)<=kazanMax()&&G.gor!=='kazan'){kazanaDok(0);G.cirakSn=G.sn;return}
+  const j=s.inek.findIndex((q,i)=>q.dol>=1&&!cinsi(q.ir)&&!kacakMi(i));if(j>=0&&s.gugum.length<AYAR.kazan.sira&&!(G.gor==='ahir'||G.gor==='sagim')){gugumGonder(j);G.cirakSn=G.sn;return}
+ }
+ if(k.hazir&&k.sut>0&&(!k.kaymak||s.raf.kaymak.length>=rafMax('kaymak'))&&s.kasa<kasaMax()){k.sut--;s.kasa++;G.cirakSn=G.sn;if(G.gor==='kazan')Ses.cal('doldur',.5);if(k.sut<=0)Object.assign(k,{sut:0,isi:0,kay:0,kopuk:0,hazir:0,kaymak:0,topla:0,manda:0});return}
+ if(s.kasa>4&&s.raf.sut.length<Math.ceil(rafMax('sut')*.6)){s.kasa--;s.raf.sut.push(1);if(G.gor==='dukkan')Ses.cal('sise',.5)}
 }
 function karistir(m){const k=G.s.kazan;if(k.sut<=0)return;if(k.isi>=1&&!k.hazir)k.kopuk=Math.max(0,k.kopuk-m/760);if(m>3)Ses.cal('karis',.24)}
 // Kepçe kaynamış sütün üstünde gezdikçe kaymak toplanır. Tabak dolunca 1 döner.
@@ -177,12 +184,15 @@ function bitti(){
  if(!t.maya){bildir(t.kap==='comlek'?'Mayasız yoğurt tutmaz':t.kap==='legen'?'Mayasız kaşar olmaz':'Mayasız peynir tutmaz');Ses.cal('olmadi');return null}
  const i=s.yuva.indexOf(null);if(i<0){bildir('Mayalanma rafı dolu');Ses.cal('olmadi');return null}
  const u=KAP[t.kap].u,k=kalite(t),dolu=t.sut/KAP[t.kap].sut;
- s.yuva[i]={u,k,dolu,t:0,gun:s.gun};s.tez=null;Ses.cal(u==='yogurt'?'comlek':'tahta');if(u==='kasar')say('kasar');return{ne:u,i,k,dolu,tuz:t.tuz};
+ s.yuva[i]={u,k,dolu,t:0,gun:s.gun};s.tez=null;
+ // uzun tezgâhın son kademesi: kasadaki sütle eşi de kurulur
+ let es=-1;if(kademe('tezgah')>2&&s.kasa>=KAP[t.kap].sut&&(es=s.yuva.indexOf(null))>=0){s.kasa-=KAP[t.kap].sut;s.yuva[es]={u,k,dolu:1,t:0,gun:s.gun};if(u==='kasar')say('kasar')}
+ Ses.cal(u==='yogurt'?'comlek':'tahta');if(u==='kasar')say('kasar');return{es,ne:u,i,k,dolu,tuz:t.tuz};
 }
 function geriAl(){const s=G.s,t=s.tez;if(!t)return;s.kasa=Math.min(kasaMax(),s.kasa+t.sut+t.sise.length);s.tez=null;Ses.cal('tikla')}
 const yuvaHazir=q=>q.u==='yogurt'?q.t>=1:G.s.gun-q.gun>=(q.u==='kasar'?AYAR.kasar.gun:1);
 function yuvaAdim(dt){
- const s=G.s;s.yuva.forEach((q,i)=>{if(!q)return;if(q.u==='yogurt')q.t=Math.min(1,q.t+dt/yukD('dolap')*(s.olay==='kesinti'?olayE().dolap:1));else{const n=q.u==='kasar'?AYAR.kasar.gun:1;q.t=yuvaHazir(q)?1:Math.min(.95,(s.gun-q.gun+.08+.5*gunOran())/n)}
+ const s=G.s;while(s.yuva.length<yuvaMax())s.yuva.push(null);s.yuva.forEach((q,i)=>{if(!q)return;if(q.u==='yogurt')q.t=Math.min(1,q.t+dt/yukD('dolap')*(s.olay==='kesinti'?olayE().dolap:1));else{const n=q.u==='kasar'?AYAR.kasar.gun:1;q.t=yuvaHazir(q)?1:Math.min(.95,(s.gun-q.gun+.08+.5*gunOran())/n)}
   if(!yuvaHazir(q))return;const r=s.raf[q.u];if(r.length>=rafMax(q.u))return;
   if(q.u==='yogurt')r.push(q.k*(q.dolu<1?.65:1));else r.push({kg:Math.max(.5,Math.round(AYAR[q.u].kg*q.dolu*2)/2),k:q.k});
   if(q.u==='peynir'&&sah('lor'))for(let j=0;j<AYAR.lor&&s.raf.lor.length<rafMax('lor');j++)s.raf.lor.push(1);
@@ -208,9 +218,11 @@ function siparisSec(tip){
  for(const u of['kaymak','lor','sutlac','dondurma','salep'])if(sah(u)&&s.raf[u].length-bek(u)>=1)l.push([u,2]);
  if(sah('ayran')&&(s.raf.ayran.length-bek('ayran')>=1||(s.yayik.yog?s.yayik.tur==='yog':yog>=1)))l.push(['ayran',2.2]);
  if(!l.length)return null;for(const q of l){if(q[0]===SEV[tip])q[1]*=2.4;q[1]*=(hv().ist[q[0]]||1)*(q[0]===s.gozde?1.8:1)}
- const z=Math.random(),n=Math.min(l.length,tip==='cocuk'?1:tip==='asci'?3:s.gun>7&&z<(s.gun>20?.28:.16)?3:z<(s.gun<2?0:s.gun>12?.6:.46)?2:1),c=[];
+ const z=Math.random(),n=Math.min(l.length,tempo().liste,tip==='cocuk'?1:tip==='asci'?3:s.gun>7&&z<.14?3:z<(s.gun<2?0:.46)?2:1),c=[];
  const al=()=>{let t=l.reduce((a,q)=>a+q[1],0)*Math.random();const i=Math.max(0,l.findIndex(q=>(t-=q[1])<=0));return l.splice(i,1)[0][0]};
- for(let i=0;i<n;i++){const u=al();
+ // kesmek ve yayık emek ister, bir listede yalnız biri olur
+ const emek=u=>KG[u]||u==='ayran'&&s.raf.ayran.length-bek('ayran')<1;
+ for(let i=0;i<n&&l.length;i++){const u=al();if(emek(u))for(let j=l.length;j--;)if(emek(l[j][0]))l.splice(j,1);
   if(KG[u])c.push({u,kg:kg(u)>=1&&Math.random()<(u==='tereyag'?.2:.42)?1:.5});
   else{const cok=u==='sut'?Math.min(sut,n>1?1:Math.random()<.4?2:Math.random()<.14?3:1):['kaymak','lor'].includes(u)?1:['sutlac','dondurma','salep'].includes(u)?(n===1&&s.raf[u].length-bek(u)>=2&&Math.random()<.45?2:1):u==='ayran'&&n===1&&Math.random()<.35?2:1;for(let j=0;j<Math.max(1,Math.floor(cok));j++)c.push({u})}}
  return c;
@@ -229,7 +241,7 @@ function gelsin(){
  if(s.olay==='denetim'&&!s.dugun){ // zabıta: tam tartı ve temiz dükkân ister
   s.dugun=1;s.gel++;const u=Object.keys(KG).find(u=>kgVar(u)>=1),sab=AYAR.olay.denetim.sabir;s.must.push({tip:'zabita',yer,s:u?[{u,kg:.5}]:[{u:'sut'}],sab,kal:sab,gir:0,cik:0,ruh:0,f:rnd(9),ucret:0,k:1,hos:0,soz:pick(SOZ.denetim)});Ses.cal('kapi');return true}
  const kul=s.must.map(m=>m.tip).concat(s.sonTip||[]),aday=tipler().filter(t=>!kul.includes(t)),tip=pick(aday.length?aday:TIP.filter(t=>!kul.includes(t))),l=siparisSec(tip);if(!l)return false;
- const sab=(Math.max(42,(s.gun===1?95:74)-s.gun*3)+l.length*9)*(olayE().sabir&&!['dugun','denetim'].includes(s.olay)?olayE().sabir:1)*hv().sabir*yukD('sira')*({genc:.8,kedici:1.25,turist:1.1}[tip]||1);
+ const sab=(Math.max(56,(s.gun===1?95:76)-s.gun*2)+l.length*9)*(olayE().sabir&&!['dugun','denetim'].includes(s.olay)?olayE().sabir:1)*hv().sabir*yukD('sira')*({genc:.8,kedici:1.25,turist:1.1}[tip]||1);
  const y=siparisYaz(l),m={tip,yer,s:l,sab,kal:sab,gir:0,cik:0,ruh:0,f:rnd(9),ucret:0,k:1,hos:0,soz:''};
  m.soz=sozSec(l.length>2||(l.length>1&&Math.random()<.5)?SOZ.coklu:SOZ[s.olay+'M']&&Math.random()<.3?SOZ[s.olay+'M']:SOZ[s.hava+'M']&&Math.random()<.34?SOZ[s.hava+'M']:(s.dost[tip]||0)>=AYAR.dost[0]&&Math.random()<.4?SOZ.dost:Math.random()<.55?SOZ.kisi[tip]:SOZ.genel,y);
  if(s.gun>1&&!s.must.some(q=>q.soh!==undefined&&!q.sohB)&&Math.random()<.42){const i=sohbetSec(tip);if(i>=0)m.soh=i}
@@ -288,10 +300,10 @@ function satisAdim(dt){
  for(const m of s.must){
   if(m.gir<1){m.gir=Math.min(1,m.gir+dt*2);continue}
   if(m.cik){m.cik+=dt*(m.cik>.02?.75:.6);continue}
-  if(G.sohbet!==m)m.kal-=dt;if(m.kal<=0){m.cik=.01;if(m.tip==='zabita')denetimBitti(m,1);m.ruh=-1;m.soz=sozSec(SOZ.gec);oz().kac++;Ses.cal('olmadi');s.sonraki=Math.min(s.sonraki,2.5)}
+  if(G.sohbet!==m)m.kal-=dt*tempo().sabir;if(m.kal<=0){m.cik=.01;if(m.tip==='zabita')denetimBitti(m,1);m.ruh=-1;m.soz=sozSec(SOZ.gec);oz().kac++;Ses.cal('olmadi');s.sonraki=Math.min(s.sonraki,2.5)}
  }
  s.must=s.must.filter(m=>m.cik<1.35);if(G.sohbet&&(!s.must.includes(G.sohbet)||G.sohbet.cik))G.sohbet=null;
- const acik=s.t<satisSure(),sik=(olayE().sik||1)*hv().sik*yukD('tabela');s.sonraki-=dt;
+ const acik=s.t<satisSure(),sik=(olayE().sik||1)*hv().sik*tempo().sik;s.sonraki-=dt;
  if(acik&&s.sonraki<=0){const once=s.must.length;if(gelsin())s.sonraki=rnd(...(s.gun===1?[8,12]:[5.5,9]))*sik;else s.sonraki=1.2;if(!once&&!s.must.length)G.bosSn=(G.bosSn||0)+1;else G.bosSn=0}
  // Satacak bir şey ve sağılacak süt kalmadıysa gün erken biter, kimse boşuna beklemez.
  const tukendi=acik&&!s.must.length&&G.bosSn>=3;

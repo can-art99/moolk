@@ -1,22 +1,21 @@
-Bu sürümde: yeni logo ve uygulama ikonu. Önceki sürümden: gerçek sesler, yeni hayvanlar, mutfak, hava durumu, sohbetler ve yeni para dengesi.
+Bu sürümde oyun sakinleşti.
 
-Yeni hayvanlar ve ürünler
-• Keçi (9. gün), koyun (12. gün) ve manda (15. gün). Ahırda "Ağıl" düğmesiyle geçiliyor.
-• Lor, sütlaç, dondurma, salep ve tulum peyniri. Sütlacı alınca Mutfak sekmesi açılıyor.
-• Vitrinin sağındaki sarı düğme öteki ürünleri gösteriyor.
+Tempo
+• "Rahat tempo" açık geliyor: müşteriler acele etmez, listeleri kısa, gün daha uzun. İstersen Ayarlar'dan kapat.
+• Oyun ilerledikçe müşteriler eskisi kadar sabırsızlaşmıyor.
+• Müşterinin balonuna dokununca vitrindeki ürün verilir. Kesilecek ya da yayıkta yapılacak bir şeyse doğru yer açılır.
 
-Müşteriler ve olaylar
-• Turistler, genç, şoför, balıkçı, aşçı ve zabıta.
-• Omzunda sarı balon çıkan müşteriyle sohbet edebilirsin.
-• Mevsimler ve hava: sıcak, rüzgâr, yağmur, kar. Havaya göre istenen ürün değişiyor.
-• Özel siparişler, turist otobüsü, denetim, elektrik kesintisi ve buzağı.
+Yer
+• Vitrin ve süt kasası büyüdü.
+• Yeni yükseltme: Uzun tezgâh. Mayalanma rafına 5, sonra 6 kap sığar, son kademede kaplar çift çıkar.
 
-Para
-• Yem ve malzeme gideri arttı, yükseltmeler üç kademeye çıktı, dört yeni yükseltme geldi.
+Çırak Hasan
+• Artık 5. günden sonra ve daha ucuza geliyor. İlk kademede süt taşmaz, ikincide şişeleri doldurur, üçüncüde güğümleri de taşır.
+
+Düzeltilenler
+• Keçi ve mandanın kesik boynuzları, akşam ekranındaki sıkışıklık, kaymak beklerken duran çırak.
+• Her şey alınınca akşam ekranında vitrinde ne kaldığı görünüyor.
 
 Lütfen dene
-• Girişteki "Deneme: 16. gün" her şeyi açık başlatır.
-• Sesler gerçekçi mi, hangisi fazla yüksek ya da rahatsız edici?
-• Her akşam alacak bir şey bulabiliyor musun, para yetiyor mu, birikiyor mu?
-• Mutfak ve vitrin sayfaları kolay anlaşılıyor mu?
-• Eski oyunun kaldığı yerden sürüyor mu?
+• Girişteki "Deneme: 16. gün" artık temel yükseltmeler alınmış ve sakin bir günle başlıyor.
+• Tempo şimdi rahat mı, yoksa fazla mı yavaş?

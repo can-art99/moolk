@@ -57,3 +57,9 @@ Kayıt telefonda durur (`moolk-kayit`). Giriş ekranındaki "Deneme: 16. gün" d
 ## Deneme araçları
 
 `deneme-araci/` oyunu node içinde sahte sayfa ve `@napi-rs/canvas` ile çalıştırır: `t4.js` ekran resimleri, `t5.js` on altı gün oynayan oyuncular, `t6.js` uç durumlar ve rastgele dokunma. Resimler `FOTO` ortam değişkenindeki klasöre yazılır.
+
+## Tempo ve çırak
+
+- `AYAR.tempo`: "Rahat tempo" (Ayarlar, açık gelir) sabrı, müşteri sıklığını, gün uzunluğunu, liste boyunu ve taşma hızını belirler.
+- Çırak kademeleri: 1 karıştırır (taşmaz), 2 şişeler, 3 güğüm taşır.
+- Müşterinin balonuna dokunmak ürünü verir ya da yapılacağı yeri açar (`siparisTut`).

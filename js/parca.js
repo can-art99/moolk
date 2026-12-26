@@ -102,7 +102,7 @@ const ayranP=(x,y,s,o)=>sp('ayran',x,y,s,[-42,-108,92,116],()=>ayran(0,0,1),o);
 const gugumP=(x,y,s,dol=1,o)=>{sp('gugum',x,y,s,[-62,-150,126,164],()=>gugum(0,0,1,0),o);
  // doluluk penceresi
  g.save();if(o?.al!==undefined)g.globalAlpha*=o.al;g.translate(x,y);if(o?.a)g.rotate(o.a);g.scale(s,s);const e=olc;olc=s;const c=kutu(-9,-56,18,38,8);g.save();g.clip(c);R(-9,-18-38*dol,18,40,0,SUT);g.restore();kontur(c,2);g.restore();olc=e};
-const inekP=(x,y,s,ir,goz,o)=>sp('inek-'+ir+(goz?1:0),x,y,s,[-232,-286,444,306],()=>inek(0,0,1,ir,{goz}),o);
+const inekP=(x,y,s,ir,goz,o)=>sp('inek-'+ir+(goz?1:0),x,y,s,IR[ir].h?[-254,-312,470,334]:[-232,-286,444,306],()=>inek(0,0,1,ir,{goz}),o);
 const peynirB=(x,y,s,o)=>sp('peynir',x,y,s,[-80,-80,164,90],()=>peynir(0,0,1),o);
 const kalipP=(x,y,s,o)=>sp('kalip',x,y,s,[-78,-78,164,86],kalipBos,o);
 const kalipKP=(x,y,s,o)=>sp('kalipK',x,y,s,[-82,-110,164,118],kalipKapali,o);

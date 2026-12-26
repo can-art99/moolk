@@ -12,13 +12,14 @@ const AYAR={
  // kaşar mayalanma rafında iki gün bekler. kaymak: kaynayan her dört şişeden bir tabak çıkar, yol: bir tabak için kepçenin gezeceği yol
  kasar:{sut:4,kg:2,gun:2},tulum:{kg:2,gun:3},lor:2, // lor: bir kalıp peynirin suyundan çıkan kâse
  kaymak:{sise:4,yol:520},tereyag:{kaymak:2,kg:.5}, // bir tabak kaymaktan yarım kilo
- yuva:4,
+ /* Tempo. rahat: müşteri yavaş yavaş sıkılır, seyrek gelir, gün o kadar uzar, listeler kısa kalır. Ayarlardan kapatılır. */
+ tempo:{rahat:{sabir:.55,sik:1.25,sure:1.25,liste:2,kopuk:.7,yanma:.5},hizli:{sabir:1,sik:1,sure:1,liste:3,kopuk:1,yanma:1}},
  fiyat:{sut:20,yogurt:55,peynir:80,ayran:28,kaymak:50,tereyag:150,kasar:110,lor:30,tulum:170,sutlac:58,dondurma:62,salep:44}, // peynir, kaşar, tulum ve tereyağı kilo fiyatı
  // satılan her ürünün malzemesi: şişe, maya, şeker, pirinç. Akşam hesaptan düşer.
  malzeme:{sut:4,yogurt:9,peynir:14,ayran:5,kaymak:7,tereyag:22,kasar:18,lor:4,tulum:30,sutlac:13,dondurma:14,salep:10},
  gozde:1.25,       // günün gözdesi bu kadar pahalıya gider
  dost:[5,12],hediye:[80,250], // kaçıncı memnun gelişte dost olur, ne getirir
- cins:8,           // mutfakta duran keçi ve koyun sütü, şişe olarak
+ cins:12,           // mutfakta duran keçi ve koyun sütü, şişe olarak
  firin:{pisme:22,yanma:26},mahzen:3,
  // günlük olaylar. sik: müşteri aralığı çarpanı, ek: satışa eklenen saniye, sabir ve bahsis çarpanları
  olay:{gun:4,sans:.55,pazar:{sik:.62,ek:25,sabir:1.05,bahsis:1},dugun:{sabir:125,kat:1.5},kafile:{sik:.75,ek:15,sabir:1.1,bahsis:2.2},denetim:{sabir:110,odul:250,ceza:120},kesinti:{sagim:.35,dolap:.5},can:6},
@@ -47,19 +48,20 @@ const LISTE=[
 /* Yükseltmeler. deg: kademe 0, 1, 2 değerleri. bedel: birinci ve ikinci kademe. gun: bu günün akşamında çıkar. */
 const YUK=[
  {id:'sagim',ad:'Sağım makinesi',alt:['Güğümler çok daha çabuk dolar','Daha hızlı ayar, az bekletir','En hızlı ayar, neredeyse hiç bekletmez'],gun:3,bedel:[450,1800,6000],deg:[42,28,18,11]},
- {id:'raf',ad:'Geniş vitrin',alt:['Vitrine her üründen daha çok sığar','Vitrinin iki katı yer','Vitrinin en büyüğü'],gun:3,bedel:[500,2200,6500],deg:[0,1,2,3]},
- {id:'kazan',ad:'Büyük kazan',alt:['Kazan ve süt kasası 12 şişe alır','Kazan ve süt kasası 16 şişe alır','Kazan ve süt kasası 20 şişe alır'],gun:4,bedel:[600,2400,7000],deg:[8,12,16,20]},
+ {id:'raf',ad:'Geniş vitrin',alt:['Vitrine her üründen daha çok sığar','Vitrin iyice genişler','Vitrinin en büyüğü'],gun:3,bedel:[500,2200,6500],deg:[0,1,2,3]},
+ {id:'kazan',ad:'Büyük kazan',alt:['Kazan 12 şişe alır, kasa da büyür','Kazan 16 şişe alır, kasa da büyür','Kazan 20 şişe alır, kasa da büyür'],gun:3,bedel:[600,2400,7000],deg:[8,12,16,20]},
+ {id:'tezgah',ad:'Uzun tezgâh',alt:['Mayalanma rafına 5 kap sığar','Mayalanma rafına 6 kap sığar','Bir kap yapınca eşi de hazır olur'],gun:4,bedel:[550,2000,5500],deg:[4,5,6,6],once:'yogurt'},
+ {id:'cirak',ad:'Çırak Hasan',alt:['Kazanı o karıştırır, süt taşmaz','Şişeleri de doldurup rafa dizer','Güğümleri de kazana o taşır'],gun:5,bedel:[1400,5000,11000],deg:[0,1,2,3]},
  {id:'sira',ad:'Gölgelik',alt:['Gölgede bekleyen daha sabırlı olur','Çay da ikram edilir, kimse sıkılmaz','Oturacak yer de var, bekleyen keyifli'],gun:4,bedel:[500,2000,5500],deg:[1,1.15,1.3,1.5]},
  {id:'dolap',ad:'Sıcak dolap',alt:['Yoğurt 24 saniyede tutar','Yoğurt 16 saniyede tutar','Yoğurt 10 saniyede tutar'],gun:5,bedel:[550,2000,5000],deg:[36,24,16,10],once:'yogurt'},
  {id:'yem',ad:'Bol yem',alt:['Her hayvan günde 4 güğüm süt verir','Her hayvan günde 5 güğüm süt verir','Her hayvan günde 6 güğüm süt verir'],gun:6,bedel:[900,3200,8500],deg:[3,4,5,6]},
  {id:'yayik',ad:'Rahat yayık',alt:['Kolu üçte bir daha az çekersin','Kolu yarı yarıya az çekersin','Birkaç çekişte olur'],gun:6,bedel:[600,1800,4500],deg:[1,.68,.48,.32],once:'ayran'},
  {id:'araba',ad:'Süslü araba',alt:['Dağıtım biraz daha çok kazandırır','Dağıtım çok daha fazla kazandırır','Dağıtım en iyi fiyata gider'],gun:6,bedel:[800,2800,7500],deg:[1.25,1.4,1.6,1.85],once:'araba'},
- {id:'tabela',ad:'Yol tabelası',alt:['Müşteri biraz daha sık gelir','Yoldan geçen de uğrar','Çevre köylerden de gelirler'],gun:7,bedel:[1200,4000,9500],deg:[1,.9,.8,.7]},
+ {id:'tabela',ad:'Yol tabelası',alt:['Gün uzar, birkaç müşteri daha gelir','Yoldan geçen de uğrar, gün uzar','Çevre köylerden gelirler, gün uzar'],gun:7,bedel:[1200,4000,9500],deg:[0,16,32,50]},
  {id:'ocak',ad:'Büyük tencere',alt:['Mutfakta her pişirişte bir tabak fazla','Mutfakta her pişirişte iki tabak fazla','Mutfakta her pişirişte üç tabak fazla'],gun:8,bedel:[1500,4500,9000],deg:[0,1,2,3],once:'sutlac'},
- {id:'buz',ad:'Buz dolabı',alt:['Ayran ve salep ertesi güne kalır'],gun:9,bedel:[2500],deg:[0,1],once:'ayran'},
- {id:'cirak',ad:'Çırak Hasan',alt:['Kazanı o karıştırır, süt taşmaz','Şişeleri de doldurup rafa dizer'],gun:11,bedel:[6000,15000],deg:[0,1,2]}];
+ {id:'buz',ad:'Buz dolabı',alt:['Ayran ve salep ertesi güne kalır'],gun:9,bedel:[2500],deg:[0,1],once:'ayran'}];
 // Vitrinin kademelere göre aldığı
-const RAF={sut:[8,12,16,20],yogurt:[4,6,8,10],peynir:[3,4,6,8],ayran:[4,7,10,13],kaymak:[4,6,8,10],tereyag:[3,4,6,8],kasar:[3,4,6,8],lor:[4,6,8,10],tulum:[3,4,6,8],sutlac:[5,7,10,13],dondurma:[5,7,10,13],salep:[5,7,10,13]};
+const RAF={sut:[10,14,18,24],yogurt:[5,7,9,12],peynir:[4,6,8,10],ayran:[5,8,11,14],kaymak:[5,7,9,12],tereyag:[4,6,8,10],kasar:[4,6,8,10],lor:[5,7,9,12],tulum:[4,6,8,10],sutlac:[6,9,12,15],dondurma:[6,9,12,15],salep:[6,9,12,15]};
 /* Mutfak tarifleri. sut: hangi süt, n: kaç şişe, kat: sırayla konanlar, is: elin yapacağı iş, yol: ne kadar */
 const TARIF={
  sutlac:{ad:'Sütlaç',sut:'inek',n:2,kat:['pirinc','seker'],is:'karis',yol:1900,cik:3},
