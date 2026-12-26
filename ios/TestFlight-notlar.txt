@@ -1,4 +1,4 @@
-Bu sürümde: gerçek sesler, yeni hayvanlar, mutfak, hava durumu, sohbetler ve yeni para dengesi.
+Bu sürümde: yeni logo ve uygulama ikonu. Önceki sürümden: gerçek sesler, yeni hayvanlar, mutfak, hava durumu, sohbetler ve yeni para dengesi.
 
 Yeni hayvanlar ve ürünler
 • Keçi (9. gün), koyun (12. gün) ve manda (15. gün). Ahırda "Ağıl" düğmesiyle geçiliyor.

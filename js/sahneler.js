@@ -519,8 +519,8 @@ function giris(){
  arka('giris',girisArka);const y0=H*.47,n=G.sn,b=girisDugme(),iy=Math.min(y0+210,b.ana[1]-22),k=Math.min(1.02,(iy-y0+120)/300);
  inekP(238,iy,k,'sari',n%4.2<.14,{sy:1+(az?0:Math.sin(n*1.6)*.008)});gugumP(492,iy+4,k,1);siseP(418,iy+10,.8*k);
  // başlık
- const ty=UP+lerp(118,170,L.t);g.save();g.translate(296,ty);g.rotate(-.025);g.font='800 124px "Baloo 2",sans-serif';{const k=Math.min(1,500/g.measureText(AD).width);g.scale(k,k)}g.textAlign='center';g.textBaseline='alphabetic';g.lineJoin='round';g.lineWidth=26;g.strokeStyle=INK;g.strokeText(AD,0,42);g.lineWidth=14;g.strokeStyle='#faf8f1';g.strokeText(AD,0,42);g.fillStyle=R_.yonca;g.fillText(AD,0,42);g.restore();
- tabela('süt dükkânı',296,ty+86,24,'#f0e3c2');
+ const ty=UP+lerp(118,170,L.t);{const gz=!az&&(G.sn+1)%4.2<.13;sp('logo'+gz,296,ty+lerp(26,34,L.t),.42,[-550,-262,1100,560],()=>logo(gz),{a:-.025})}
+ tabela('süt dükkânı',296,ty+lerp(150,164,L.t),24,'#f0e3c2');
  dgm(b.ana,G.var?'Devam et: '+G.s.gun+'. gün':'Oyna','kiremit',40);
  dgm(b.test,(X,Y0)=>{Y('Deneme: 16. gün, her şey açık',X,Y0-9,23,INK);Y('Kendi oyununa dokunmaz',X,Y0+15,16,'#5d6470','center',600)},'mavi');
  if(b.bastan)dgm(b.bastan,'Baştan başla','kagit',22);

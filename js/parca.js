@@ -137,3 +137,22 @@ const lorP=(x,y,s,o)=>sp('lor',x,y,s,[-56,-66,114,76],()=>lor(0,0,1),o);
 const sutlacP=(x,y,s,o)=>sp('sutlac',x,y,s,[-52,-56,106,66],()=>sutlac(0,0,1),o);
 const dondurmaP=(x,y,s,o)=>sp('dondurma',x,y,s,[-40,-126,82,134],()=>dondurma(0,0,1),o);
 const salepP=(x,y,s,o)=>sp('salep',x,y,s,[-52,-104,106,114],()=>salep(0,0,1),o);
+
+/* ---- logo: iki ö Sarıkız'ın gözleri. ortası (0,0), en 1040 ---- */
+const LOGO_R={zemin:'#b9782f',leke:'#efdcb0',harf:'#fdf8ea',kulak:'#8a5420',burun:'#e9b9ab',koyu:'#7d3a2c'};
+function logoBurun(x,y,k){yer(x,y,k,()=>{boya(elips(0,0,150,82),LOGO_R.burun,{d:14,c:0,k:LOGO_R.koyu,a:.2,i:.5});for(const q of[-50,50])E(q,-18,17,23,LOGO_R.koyu);g.strokeStyle=LOGO_R.koyu;g.lineWidth=11;g.lineCap='round';g.stroke(P2('M-54,34Q0,64 54,34'))})}
+function logo(goz){
+ const c=P2('M142 506L166 268L250 420L334 268L358 506M868 246V506M968 246V506M1046 358L974 434L1052 506'),o=[494,706],n=[452,536,664,748];g.translate(-595,-420);
+ // en altta mürekkep, üstünde inek rengi, en üstte krem harf
+ for(const[e,r]of[[52,INK],[34,LOGO_R.zemin],[0,LOGO_R.harf]]){g.strokeStyle=r;g.lineWidth=68+e*2;g.lineCap=g.lineJoin='round';g.stroke(c);for(const x of o)E(x,430,110+e,110+e,r);for(const x of n)E(x,272,31+e,31+e,r);if(e)E(600,584,150+e*.8,82+e*.8,r)}
+ g.save();const b=new Path2D();for(const x of o)b.ellipse(x,430,110,110,0,0,T);g.clip(b);g.globalAlpha=.14;g.fillStyle=doku('#d8c49a');g.fillRect(380,300,440,250);g.restore();
+ for(const[x,z]of[[514,532],[686,704]])if(goz){g.strokeStyle=INK;g.lineWidth=16;g.stroke(P2(`M${x-48},432q48,34 96,0`))}else{E(x,436,52,52,INK);E(z,416,15,15,'#ffffff')}
+ logoBurun(600,584,1)}
+// uygulama ikonu, 400 birimlik kare
+function logoIkon(){
+ g.fillStyle=LOGO_R.zemin;g.fillRect(0,0,400,400);g.save();g.globalAlpha=.16;g.fillStyle=doku('#a0601f');g.fillRect(0,0,400,400);g.restore();
+ for(const d of['M322 -10H410V136C372 146 350 108 353 72C355 38 328 28 322 -10Z','M-10 296C34 280 62 316 56 352C50 392 24 410 -10 410Z'])boya(P2(d),LOGO_R.leke,{d:7,c:0,k:LOGO_R.kulak,a:.2});
+ for(const d of['M76 196C40 160 6 160 -16 178C-4 226 36 246 84 232Z','M324 196C360 160 394 160 416 178C404 226 364 246 316 232Z'])boya(P2(d),LOGO_R.kulak,{g:0,c:0});
+ for(const x of[132,268])E(x,190,76,76,LOGO_R.harf);for(const x of[102,162,238,298])E(x,82,21,21,LOGO_R.harf);
+ for(const[x,z]of[[146,159],[254,267]]){E(x,196,37,37,INK);E(z,182,11,11,'#ffffff')}
+ logoBurun(200,304,.79)}
